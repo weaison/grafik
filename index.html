@@ -17,11 +17,11 @@
 <use href="#tree" x="125"/><use href="#tree" x="225" y="12"/><use href="#tree" x="642" y="9"/><use href="#tree" x="718"/></svg>
 <svg class="clinic" viewBox="0 0 48 48" role="img" aria-label="Больница"><rect width="48" height="48" rx="13" fill="#62e2c6"/><g stroke="#112f49" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M7 38H41M15 38V10H33V38M15 19H9V38M33 19H39V38M21 38V30H27V38M24 15V22M20.5 18.5H27.5M20 26H21M27 26H28"/></g></svg><button onclick="document.getElementById('helpBox').showModal()">? Справка</button><button id=fresh>＋ Новый</button><button onclick="file.click()">↑ Загрузить свой график</button><input hidden type=file id=file accept=".xls,.xlsx"><button class=main id=save>↓ Скачать график</button></header>
 <main><div class=bar style="padding:0"><small id="draftState" role="status" style="font-size:14px;color:#146453"></small></div>
-<section><label style="flex:0;min-width:195px">Месяц<input type=month id=month></label><label>Организация<input id=org placeholder="Название больницы"></label><label>Отделение<input id=dep placeholder="Начните писать название отделения"></label></section>
+<section><label style="flex:0;min-width:195px">Месяц<input type=month id=month></label><label>Организация<input id=org value="ГБУЗ ЛРКБ ЛНР" placeholder="Название больницы"></label><label>Отделение<input id=dep placeholder="Начните писать название отделения"></label></section>
 <section><strong style="width:100%">Согласование и подписи</strong><label>Должность<input id="role0" value="Главный врач" style="margin-bottom:10px">ФИО<input id="chief" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role1" value="Председатель ПК" style="margin-bottom:10px">ФИО<input id="chair" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role2" value="Экономист" style="margin-bottom:10px">ФИО<input id="econ" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role3" value="Заведующий отделением" style="margin-bottom:10px">ФИО<input id="head" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role4" value="Старшая медсестра" style="margin-bottom:10px">ФИО<input id="nurse" placeholder="Иванов И. И. или И. И. Иванов"></label></section>
 <dialog id="helpBox" style="width:min(760px,94vw);max-height:85vh"><div class="bar" style="position:sticky;top:-22px;background:white"><strong style="margin-right:auto;font-size:19px">Справка</strong><button onclick="this.closest('dialog').close()">Закрыть ×</button></div><div class="links"><button onclick="openGuide('firstGuide')">Первый график</button><button onclick="openGuide('codeGuide')">Найти код</button><button onclick="openGuide('issuesGuide')">Не скачивается?</button></div>
 <details open id="firstGuide"><summary>Как составить первый график</summary><ol>
-<li>Выберите месяц и год в поле «Месяц» рядом с названием организации. Введите название организации. Начните писать часть названия отделения и выберите подходящий вариант. Сначала укажите отделение, затем должность и ставку. Звёздочкой отмечены режимы из штатной выгрузки. При нескольких вариантах проверьте условия работы и выберите нужный. При смене ставки или отделения проверьте основание повторно. Если уже открыт другой график, сначала скачайте его. Кнопка «Новый» очищает черновик.</li>
+<li>Выберите месяц и год в поле «Месяц» рядом с названием организации. По умолчанию указано «ГБУЗ ЛРКБ ЛНР». При необходимости измените название организации. Начните писать часть названия отделения и выберите подходящий вариант. Сначала укажите отделение, затем должность и ставку. Звёздочкой отмечены режимы из штатной выгрузки. При нескольких вариантах проверьте условия работы и выберите нужный. При смене ставки или отделения проверьте основание повторно. Если уже открыт другой график, сначала скачайте его. Кнопка «Новый» очищает черновик.</li>
 <li>В первой строке заполните табельный номер и ФИО сотрудника. Начните писать должность, например <strong>ст м/с</strong>. Выберите «Старшая медицинская сестра» из подсказок.</li>
 <li>В столбце «Ставка и норма, ч» выберите ставку, например 0,5. Затем укажите основание — сколько часов в неделю полагается на полную ставку. Проверьте его, даже если оно подставилось автоматически. Ниже выберите режим работы.</li>
 <li>Найдите нужное число месяца. Для примера выберите режим 5/2, введите <strong>0830</strong> в поле «С» и <strong>1700</strong> в «До». Нажмите Enter. В «Часы» появится <strong>8,00</strong> с учётом получасового перерыва.</li>
@@ -29,8 +29,8 @@
 <li>Заполните «Согласование и подписи» и нажмите <strong>«Скачать график»</strong>. Проверьте месяц и отделение в названии файла.</li></ol></details>
 <details><summary>Как открыть старый график из Excel</summary><p>Нажмите «Загрузить свой график» и выберите файл .xls или .xlsx в формате нашей таблицы. Если редактор предлагает заменить черновик, подтвердите только после сохранения нужной копии.</p><p>Сверьте месяц, отделение, ставки, основания и смены с исходным файлом. При смене месяца заполненные дни остаются в таблице. Проверьте их перед скачиванием.</p></details>
 <details><summary>Как вводить время и читать десятичные часы</summary><p>Введите <strong>8</strong> для 08:00, <strong>830</strong> для 08:30 или <strong>1548</strong> для 15:48. Нажмите Enter или перейдите в соседнюю ячейку.</p><p>В строке «Часы» цифры после запятой обозначают долю часа. Например, 7,25 — это 7 ч 15 мин, 7,50 — 7 ч 30 мин, 7,80 — 7 ч 48 мин. Если правите часы вручную, делайте это в конце. При изменении начала или конца смены редактор пересчитает часы заново.</p></details>
-<details><summary>Как заполнить месяц 5/2 и настроить перерыв</summary><p>Сначала отметьте отпуск и другие отсутствия. В строке сотрудника выберите режим 5/2 и нажмите «5/2 на месяц». Введите время начала и конца смены. В появившемся окне проверьте сотрудника и время, затем нажмите «Да, заполнить». Редактор заполнит свободные рабочие дни, сохранит занятые даты и коды, а в сокращённые дни закончит смену на час раньше.</p><p>Для 5/2 вычитается 30 минут. У «Суток» перерыва нет. При выборе «2/2» или «Свободный» введите минуты, например 45, или 0 для работы без перерыва. Для правки нажмите «Изменить перерыв». При смене режима или перерыва редактор пересчитывает уже внесённые смены с началом и концом и обновляет итог. Ручные поправки часов таких смен заменяются расчётом. Команды «ночь» и «сутки» сохраняют часы без перерыва. Дни работы при 2/2 расставляйте вручную.</p></details>
-<details><summary>Как поставить сутки или ночь через полночь</summary><p>Проверьте, что оба дня свободны. Введите слово в поле «Код» или «С» первого дня и перейдите в другую ячейку. Редактор заполнит обе даты без вычета перерыва.</p><ul><li><strong>сутки</strong> — с 08:00 до 00:00 и с 00:00 до 08:00. Всего 24 часа.</li><li><strong>ночь</strong> — с 16:00 до 00:00 и с 00:00 до 08:00. Всего 16 часов.</li></ul><p>В последний день месяца сохранится только первая часть. В графике следующего месяца внесите на 1-е число 00:00–08:00 и проверьте, что получилось 8,00 ч.</p></details>
+<details><summary>Как заполнить месяц 5/2 и настроить перерыв</summary><p>Сначала отметьте отпуск и другие отсутствия. В строке сотрудника выберите режим 5/2 и нажмите «5/2 на месяц». Введите время начала и конца смены. В появившемся окне проверьте сотрудника и время, затем нажмите «Да, заполнить». Редактор заполнит свободные рабочие дни, сохранит занятые даты и коды, а в сокращённые дни закончит смену на час раньше.</p><p>При основной работе на 5/2 вычитается 30 минут, в том числе на 0,5 и 0,75 ставки. При ставке 0,25 и при любом совместительстве перерыв не вычитается. Чтобы выбрать вид занятости, нажмите «Дни / Итоги ↔» и измените категорию. Для «ночи» и «суток» перерыва нет. Если перерыв предусмотрен, при выборе «2/2» или «Свободный» введите минуты, например 45, или 0 для работы без перерыва. Для правки нажмите «Изменить перерыв». При смене ставки, вида занятости, режима или перерыва редактор пересчитывает уже внесённые смены с началом и концом и обновляет итог. Ручные поправки часов таких смен заменяются расчётом. Команды «ночь» и «сутки» сохраняют часы без перерыва. Дни работы при 2/2 расставляйте вручную.</p></details>
+<details><summary>Когда доступен режим 3 для младшего персонала</summary><p>Для санитарок, младших медсестёр и сестёр-хозяек можно выбрать 40 часов, в том числе в поликлинике. В нейрохирургии и инфекционных отделениях ММЦ этот вариант отключён. В подразделениях СПИДа и ВИЧ редактор предлагает 40 часов только при наличии режима 3 в штатной выгрузке. При расхождении уточните основание у кадровой службы.</p></details><details><summary>Как поставить сутки или ночь через полночь</summary><p>Проверьте, что оба дня свободны. Введите слово в поле «Код» или «С» первого дня и перейдите в другую ячейку. Редактор заполнит обе даты без вычета перерыва.</p><ul><li><strong>сутки</strong> — с 08:00 до 00:00 и с 00:00 до 08:00. Всего 24 часа.</li><li><strong>ночь</strong> — с 16:00 до 00:00 и с 00:00 до 08:00. Всего 16 часов.</li></ul><p>В последний день месяца сохранится только первая часть. В графике следующего месяца внесите на 1-е число 00:00–08:00 и проверьте, что получилось 8,00 ч.</p></details>
 <details><summary>Как отметить отпуск, больничный или выходной</summary><p>Над началом смены найдите поле «Код». Введите <strong>ОТ</strong> или <strong>09</strong> для отпуска, <strong>Б</strong> или <strong>19</strong> для больничного, <strong>В</strong> или <strong>26</strong> для выходного. Для отпуска, больничного, командировки (К) и курсов (ПК или ПМ) выберите первую и последнюю даты включительно. Для одного дня оставьте даты одинаковыми. Период на стыке месяцев вносите отдельно в каждом месяце.</p><p>Если уже есть часы, редактор попросит подтвердить их замену. Чтобы убрать отметку, очистите поле «Код». При необходимости введите время заново. Отпуск и больничный уменьшают норму только в рабочие дни календаря. Выходной «В» норму не уменьшает.</p></details>
 <details id="codeGuide"><summary>Условные обозначения · 01–36 и МО</summary><p>Введите буквы или две цифры в поле «Код» над началом смены. Например, 09 означает ОТ. Чтобы снять обозначение, очистите поле. Вычет уменьшает норму только в рабочий день календаря. Для выхода на работу укажите время отдельно. Особые случаи остаются без автоматической корректировки нормы. Коды работы и особых случаев сохраняются на листе «Нормы» рядом с днями месяца, отсутствие и выходной также видны в графике.</p><input id="codeSearch" type="search" placeholder="Код или название"><div id="legend" style="max-height:300px;overflow:auto;background:white;margin-top:8px"></div></details><details><summary>Как считаются часы · коды отсутствий · постановление № 101</summary><p>Часы и итоги показаны в десятичном формате с округлением до сотых. Месячная сумма считается по минутам без округления отдельных смен. Для 2027 года используется приложенный календарь ЛНР. В другие годы доступен просмотр и экспорт без контроля нормы. Персиковый фон — нерабочий день, −1 — сокращённый. Норма за рабочий день равна недельным часам для выбранной ставки из справочника, делённым на 5. Если такой строки нет, часы полной недели умножаются на ставку и делятся на 5, в сокращённый день вычитается 60 минут.<br>Коды можно ввести в поле «Код» или вместо времени. Для расчёта используется правило из справочника выше. Выберите подтверждённое основание отдельно для каждой строки. 39 ч — общий предел по ст. 350 ТК РФ. Вариант 36 ч для инфекционного отделения применим при непосредственной помощи и обслуживании больных, кроме врача-статистика, медицинского статистика и медрегистратора архива. 33 ч — врач лечебно-профилактической организации только на амбулаторном приёме. 24 ч — непосредственная гамма-терапия и экспериментальное гамма-облучение гамма-препаратами в радиоманипуляционных кабинетах и лабораториях. Иные основания сверяйте с приложениями № 1–3. Это месячный контроль плановых часов по строке, без суммированного учёта.</p></details><details><summary>Что делать, если закончились часы</summary><p>Запись <strong>110,00 / 120,00</strong> означает, что внесено 110 часов из 120. Осталось 10 часов. Если поставить 11, редактор отклонит ввод. Исправьте время окончания с учётом перерыва.</p><p>Когда остаток равен нулю, начните вводить время на следующую свободную дату. Подтвердите добавление сверхурочных. Под основной строкой появится вторая с той же ставкой и основанием. Если последняя основная смена была 20-го, сверхурочные можно вводить с 21-го числа. Введите смену в новой строке.</p></details>
 <details><summary>Как проверить круглосуточный пост</summary><p>Нажмите «Пост 24/7» над таблицей. По умолчанию проверка отключена. Введите нужное число врачей, медсестёр и санитарок. Например, для проверки одной медсестры и одной санитарки укажите 0, 1 и 1. Чтобы отключить проверку, верните все три значения к нулю. В разделе «Состав поста» проверьте, как распознаны должности. Для дневных сотрудников выберите «Не учитывать». Настройки сохраняются в черновике браузера.</p><p>Врачей разных специальностей редактор считает вместе. Для отдельного хирургического поста исключите другие специальности. Одинаковый табельный номер считается один раз в пределах группы. Если номера нет, используется ФИО, без обоих полей каждая основная строка считается отдельно.</p><p>Оранжевым выделены промежутки, когда людей не хватает, синим — когда дежурят лишние. Учитывается весь месяц, даже если включён фильтр. Ночные часы в начале месяца внесите отдельно. Проверка не запрещает скачивание.</p></details><details><summary>Что означают ночные и праздничные часы</summary><p>Нажмите «Дни / Итоги ↔». «Всего» включает все отработанные часы выбранной категории. Ночные — часть смены с 22:00 до 06:00. Праздничные — часы в даты праздников по календарю ЛНР 2027 года. Переносы выходных сами по себе не считаются праздниками. Для других лет укажите праздничные часы вручную.</p><p>Один час может быть одновременно ночным и праздничным. К итогу его повторно не прибавляйте. Если перерыв мог попасть в разные части смены, редактор показывает максимально возможные часы в пределах отработанного времени. Жёлтые поля проверьте вручную. Если нет начала или конца смены, она не входит в автоматический расчёт этих двух показателей.</p><p>Для исправления впишите число часов. Ручные значения выделены голубым и сохраняются при изменении смен. Очистите поле, чтобы вернуть автоматический расчёт. Проверьте также значения из старых файлов.</p></details><details id="issuesGuide"><summary>Почему не скачивается график</summary><ol><li>Проверьте четыре поля ФИО в блоке подписей. Нужны главный врач, председатель ПК, заведующий отделением и старшая медсестра. Должности можно изменить. Можно написать <strong>Иванова А. В.</strong> или <strong>А. В. Иванова</strong>. Подпись экономиста необязательна.</li><li>Посмотрите номер строки в сообщении. Проверьте ставку, основание, остаток часов и дату, на которой указан неверный код или пропущено время. Лишнюю пустую строку можно удалить кнопкой «×» справа.</li><li>Повторно нажмите «Скачать график». Если ошибок нет, проверьте папку «Загрузки» браузера.</li></ol><p>В файле два листа — «График» и «Нормы». В столбце «Подпись» одна общая ячейка на три строки сотрудника. Для исправления загрузите файл обратно в редактор и скачайте обновлённую копию. Защита листов от правок не скрывает содержимое файла.</p></details>
@@ -64,7 +64,7 @@ else if(/^\d{1,2}$/.test(v))v+=':00'
 if(!/^[0-9]{1,2}:[0-9]{2}$/.test(v))return v
 return mins(v)<1440||end&&mins(v)===1440?v.padStart(5,'0'):null
 }
-function shift(start,end,r){let b=mins(start),e=mins(end);return b<1440&&e<=1440?fmt(Math.max(0,e-b+(e<b?1440:0)-pauseOf(r))):''}
+function shift(start,end,r){let b=mins(start),e=mins(end);return b<1440&&e<=1440?fmt(Math.max(0,e-b+(e<b?1440:0)-((b===960&&e===480||b===0&&e===480||(b===480||b===960)&&(e===0||e===1440))?0:pauseOf(r)))):''}
 function add(){let a=Array.from({length:3},()=>Array(45).fill(''));a[0][0]=String(1+rows.reduce((n,x)=>Math.max(n,parseInt(x.a[0][0])||0),0));rows.push({a,col:36})}
 const holidaysOrTransfers = new Set([
   '01-01', '01-04', '01-05', '01-06', '01-07', '01-08', '02-22', '02-23',
@@ -84,10 +84,18 @@ let name=cleanName(r.a[0][4]),all=jobIndex.get(name)||[],local=all.filter(t=>cle
 let categories=[...new Set((local.length?local:all).map(t=>t[2]).filter(Boolean))]
 let cat=categories.length===1?categories[0]:''
 if(!cat&&/(^|[\s-])(врач|хирург|терапевт|педиатр|анестезиолог)([\s-]|$)/.test(name))cat='Врачи'
+if(!cat&&/^(санитарка|санитар(?: |$)|сестра[ -]хозяйка|младш\S*\s+(?:мед\S*\.?\s*)?сестр)/.test(name))cat='Младший медицинский персонал'
 if(!cat&&/медсестр|медицинская сестра|медицинский брат/.test(name))cat='Средний медицинский персонал'
 let pairs=local.flatMap(t=>t[3]),same=pairs.filter(t=>t[1]===r.rate)
 return {cat,modes:[...new Set((same.length?same:pairs).map(t=>t[0]))]}}
-function allowed(r,i){return i!==9||!['Врачи','Средний медицинский персонал','Младший медицинский персонал'].includes(infoFor(r).cat)}
+function allowed(r,i){
+if(i!==9)return true
+let {cat,modes}=infoFor(r),unit=cleanName(dep.value)
+if(cat==='Врачи'||cat==='Средний медицинский персонал')return false
+if(cat!=='Младший медицинский персонал')return true
+if(/нейрохирург/.test(unit)||(/инфекц/.test(unit)&&/ммц|многофункциональн/.test(unit)))return false
+if(/спид|вич/.test(unit))return modes.includes(3)
+return true}
 function recommend(r){
 let {modes}=infoFor(r),m=modes.length===1?modes[0]:0
 r.mode=m?String(m):'';r.p=m&&allowed(r,m+6)?m+6:0}
@@ -137,7 +145,8 @@ const deduct=x=>'К ПК ПМ ОТ ОД У УД Р ОЖ ДО ОЗ ДБ Б Т'.sp
 function listCodes(){legend.replaceChildren();dictionary.forEach((v,i)=>{let item=document.createElement('div');item.style.cssText='padding:10px;border-bottom:1px solid #e1e9ee';item.textContent=(i<36?String(i+1).padStart(2,'0')+' · ':'')+v+' — '+labels[i]+' · '+(deduct(v)?'Вычет':v==='В'?'Без вычета':work(v)?'Укажите часы':'Ручная проверка');if(item.textContent.toLowerCase().includes(codeSearch.value.toLowerCase().trim()))legend.append(item)})}
 codeSearch.oninput=listCodes;listCodes()
 function regime(r){return r.schedule||(r.daily?'Сутки':'5/2')}
-function pauseOf(r){return regime(r)==='5/2'?30:regime(r)==='Сутки'?0:Number(r.pause||0)}
+function noLunch(r){return r.rate===0.25||r.col===38||r.col===40||r.partTime}
+function pauseOf(r){return noLunch(r)?0:regime(r)==='5/2'?30:regime(r)==='Сутки'?0:Number(r.pause||0)}
 function child(r){return !r.ot&&rows[rows.indexOf(r)+1]?.ot}
 function lastWork(r){let last=4;for(let c=5;c<5+days;c++)if(mins(r.a[2][c])>0)last=c;return last}
 function locked(r,c){return r.ot&&c<=lastWork(rows[rows.indexOf(r)-1])}
@@ -156,7 +165,7 @@ let i=rows.indexOf(r)
 if(!child(r)){
 if(!confirm(caption(r)+'\nОсталось 0 часов. Добавить сверхурочные с '+(last-3)+' числа?'))return false
 let a=Array.from({length:3},()=>Array(45).fill(''));a[0].splice(0,5,...r.a[0].slice(0,5))
-rows.splice(i+1,0,{a,ot:true,p:r.p,rate:r.rate,schedule:regime(r),pause:pauseOf(r),col:36,marks:{}})
+rows.splice(i+1,0,{a,ot:true,partTime:r.col!==36,p:r.p,rate:r.rate,schedule:regime(r),pause:pauseOf(r),col:36,marks:{}})
 }else alert('Осталось 0 ч. Введите время в строке «Сверхурочные» ниже.')
 render();rows[i+1].inputs[Math.max(c,last+1)]?.scrollIntoView?.({block:'nearest',inline:'nearest'});return false}
 function stats(r){
@@ -286,7 +295,7 @@ if(!r.p&&prior&&allowed(r,prior)&&(!infoFor(r).modes.length||infoFor(r).modes.in
 function controls(td,r){
 r.controls=td;td.replaceChildren()
 td.className='limits';r.rate??=0;r.p??=0
-function choose(list,key){let el=document.createElement('select');for(let [v,label] of list)el.add(new Option(label,v));el.value=r[key];el.onchange=()=>{r[key]=+el.value;if(key==='rate')updateChoice(r);if(key==='rate'||key==='p'){controls(td,r);refresh();return}el.title=el.selectedOptions[0].text;refresh()};td.append(el)}
+function choose(list,key){let el=document.createElement('select');for(let [v,label] of list)el.add(new Option(label,v));el.value=r[key];el.onchange=()=>{r[key]=+el.value;if(key==='rate'){updateChoice(r);changeSchedule(r,regime(r),r.pause||0);render();return}if(key==='rate'||key==='p'){controls(td,r);refresh();return}el.title=el.selectedOptions[0].text;refresh()};td.append(el)}
 choose([...new Set([0,1,.9,.75,.5,.25,.1,r.rate])].map(x=>[x,x?'Ставка · '+String(x).replace('.',','):'Выберите ставку']),'rate')
 if(!allowed(r,r.p))r.p=0
 let rules=infoFor(r),suggested=rules.modes.map(m=>m+6)
@@ -297,8 +306,8 @@ let label=name===regime(r)?name+' · '+(pauseOf(r)?'перерыв '+pauseOf(r)+
 select.add(new Option(label,name))}
 select.value=regime(r)}
 function change(name){
-let pause=0
-if(['2/2','Свободный'].includes(name)){
+let pause=noLunch(r)?r.pause||0:0
+if(!noLunch(r)&&['2/2','Свободный'].includes(name)){
 let ans=prompt('Какой перерыв указать в минутах? Для смен без перерыва укажите 0.',String(r.schedule===name?r.pause||0:0))
 if(ans===null){update();return}
 if(!/^\d+$/.test(ans.trim())||+ans>=1440){alert('Введите целое число минут от 0 до 1439.');update();return}
@@ -307,22 +316,28 @@ changeSchedule(r,name,pause);render()}
 select.onchange=()=>change(select.value);update();td.append(select)
 if(!r.ot&&regime(r)==='5/2'){
 let fill=document.createElement('button');fill.className='monthFill';fill.textContent='5/2 на месяц';fill.onclick=()=>openWeek(r);td.append(fill)}
-if(['2/2','Свободный'].includes(regime(r))){let edit=document.createElement('button');edit.textContent='Изменить перерыв';edit.className='lookup';edit.onclick=()=>change(regime(r));td.append(edit)}
+if(!noLunch(r)&&['2/2','Свободный'].includes(regime(r))){let edit=document.createElement('button');edit.textContent='Изменить перерыв';edit.className='lookup';edit.onclick=()=>change(regime(r));td.append(edit)}
 if(r.ot||child(r))td.querySelectorAll('select').forEach((el,i)=>{if(i<2)el.disabled=true})
 if(r.ot){td.style.background='#fff0cc';td.prepend('Сверхурочные · с '+(lastWork(rows[rows.indexOf(r)-1])-3)+' числа')}
 let hint=document.createElement('small');hint.textContent=rules.cat||'Категория не определена'
 if(suggested.length)hint.textContent+=' · 1С: '+rules.modes.map(m=>m+' ('+weekMap[m+'-1']+' ч)').join(', ')
-if(suggested.includes(9)&&!allowed(r,9))hint.textContent+=' · Проверьте расхождение с 1С'
+if(suggested.includes(9)&&!allowed(r,9))hint.textContent+=' · 40 ч недоступны. Уточните режим в отделении.'
+else if(!suggested.length&&rules.cat==='Младший медицинский персонал'&&!allowed(r,9))hint.textContent+=' · Уточните режим в отделении.'
 if(r.p&&suggested.length&&!suggested.includes(r.p))hint.textContent+=' · Основание выбрано вручную'
 td.append(hint)}
 const signRoles=[role0,role1,role2,role3,role4]
 function resetRoles(){signRoles.forEach(x=>x.value=x.defaultValue)}
-function reset(){docNeed.value=nurseNeed.value=sanNeed.value=0;resetRoles();jobFilter.value='';rows=[];category='совмест.';for(let el of [org,dep,chief,chair,econ,head,nurse])el.value='';month.value='2027-01';lunch.value=30;add();render()}
+function reset(){docNeed.value=nurseNeed.value=sanNeed.value=0;resetRoles();jobFilter.value='';rows=[];category='совмест.';for(let el of [org,dep,chief,chair,econ,head,nurse])el.value='';org.value=org.defaultValue;month.value='2027-01';lunch.value=30;add();render()}
 fresh.onclick=()=>{if(!confirm('Начать новый график? Текущий график и его локальный черновик будут удалены.'))return
 pending=null;reset();clearTimeout(timer);timer=null
 try{if(!conflict&&localStorage.getItem(draftKey)===lastSaved){localStorage.removeItem(draftKey);lastSaved=null;hasDraft=false;draftMessage('')}}catch{draftMessage('Не удалось удалить черновик',true)}}
 month.onchange=()=>{if(month.value)render()}
 function total(a){return fmt(a[2].slice(5,5+days).reduce((s,v)=>s+(mins(v)||0),0))}
+function migrateBreaks(r,i){
+if(r.ot&&i>0)r.partTime=rows[i-1].col!==36
+if(r.breakVersion!==1){
+if(noLunch(r))changeSchedule(r,regime(r),r.pause||0)
+r.breakVersion=1}}
 function render(){
 let [y,m]=month.value.split('-').map(Number);days=new Date(y,m,0).getDate()
 counter.textContent='Сотрудников · '+rows.filter(r=>!r.ot&&r.a[0][0]).length+'　Строк · '+rows.length
@@ -332,7 +347,7 @@ for(let d=1;d<=days;d++){let w=new Date(y,m-1,d).getDay();week[d+4]=!day(d);titl
 titles.push('Категория','Всего','Ночные, ч','Праздничные, ч','Подпись','')
 for(let [i,t] of titles.entries()){let th=document.createElement('th');th.innerHTML=t;if(i==2)th.className='pin';if(i>5&&week[i-1])th.className='week';h.append(th)}
 let body=table.createTBody()
-rows.forEach((row,index)=>{rememberExceptions(row);row.marks??={};let {a}=row,output,fields=[[],[],[]]
+rows.forEach((row,index)=>{migrateBreaks(row,index);rememberExceptions(row);row.marks??={};let {a}=row,output,fields=[[],[],[]]
 for(let k=0;k<3;k++){let tr=body.insertRow();tr.dataset.idx=index
 function cell(span=false){let td=tr.insertCell();if(span)td.rowSpan=3;return td}
 function applyMark(c,v){
@@ -384,7 +399,7 @@ return x}
 if(!k){row.inputs={};for(let c of [0,1,3,4])field(c,true);controls(cell(true),row)}
 cell().textContent=['С','До','Часы'][k]
 for(let c=5;c<5+days;c++){let x=field(c);if(k==2)row.inputs[c]=x}
-if(!k){let sel=document.createElement('select');['Основная',category,'Совм. врем.'].forEach((t,i)=>sel.add(new Option(t,36+i*2)));if(row.ot){sel.add(new Option('Сверхурочные',36));sel.selectedIndex=3;sel.disabled=true}else sel.value=row.col;sel.onchange=()=>{row.col=+sel.value;refresh()};cell(true).append(sel);output=row.out=cell(true);output.className='sum';output.textContent=total(a);row.extraFields={}
+if(!k){let sel=document.createElement('select');['Основная',category,'Совм. врем.'].forEach((t,i)=>sel.add(new Option(t,36+i*2)));if(row.ot){sel.add(new Option('Сверхурочные',36));sel.selectedIndex=3;sel.disabled=true}else sel.value=row.col;sel.onchange=()=>{row.col=+sel.value;changeSchedule(row,regime(row),row.pause||0);if(child(row)){let extra=rows[index+1];extra.partTime=row.col!==36;changeSchedule(extra,regime(extra),extra.pause||0)}render()};cell(true).append(sel);output=row.out=cell(true);output.className='sum';output.textContent=total(a);row.extraFields={}
 for(let key of ['night','holiday']){
 let x=document.createElement('input');x.inputMode='decimal';x.style.minWidth='85px'
 row.extraFields[key]=x;cell(true).append(x)
@@ -413,9 +428,9 @@ if(!data.length)throw Error('Нет строк сотрудников')
 let top=v.slice(0,i).map(r=>r.slice(0,45).join(' ')).join(' '),t=(top+' '+b.SheetNames[0]).toLowerCase(),mi=months.findIndex(n=>t.includes(n)),yr=t.match(/20\d\d/)?.[0]||('20'+(b.SheetNames[0].match(/\d\d$/)?.[0]||String(new Date().getFullYear()).slice(-2)))
 let meta=b.Sheets['Нормы'];if(meta){let list=U.sheet_to_json(meta,{header:1});data.forEach((r,j)=>{let l=list[j+1];if(l&&String(l[0])==r.a[0][4]&&String(l[1])==r.a[0][1]&&String(l[2])==r.a[0][3]){for(let c=5;c<36;c++)if(dictionary.includes(l[c+1]))r.marks[c]=l[c+1];r.daily=l[list[0].indexOf('Сутки')]==='Да';r.schedule=l[list[0].indexOf('Режим')];r.pause=Number(l[list[0].indexOf('Перерыв')])||0;r.ot=j>0&&l[list[0].indexOf('Сверхурочные')]==='Да'&&!data[j-1].ot;let pos=list[0].indexOf('Без перерыва (дни)');if(pos>=0)r.fixed=Object.fromEntries(String(l[pos]||'').split(',').filter(d=>+d>0&&+d<=31).map(d=>[+d+4,true]));let override=list[0].indexOf('Ручные итоги')
 if(override>=0)for(let c of [r.col+1,43]){if(!String(l[override]||'').split(',').includes(String(c)))r.a[1][c]=''}
-r.rate=Number(l[3]);r.p=l[4]==='38 ч · режим 2'?8:Math.max(0,profiles.indexOf(l[4]))}})}
+r.breakVersion=Number(l[list[0].indexOf('Правила перерыва')])||0;r.rate=Number(l[3]);r.p=l[4]==='38 ч · режим 2'?8:Math.max(0,profiles.indexOf(l[4]))}})}
 docNeed.value=nurseNeed.value=sanNeed.value=0;jobFilter.value='';rows=data;category=v[i][38]||'по рапорту';month.value=yr+'-'+String(mi<0?1:mi+1).padStart(2,'0')
-org.value=String(v[0][5]||v[1][6]).replace(/.*сотрудников\s*/i,'');dep.value=String(v[1][5]||v[3][0]).split(/\s+на\s+/i)[0].trim()
+org.value=String(v[0][5]||v[1][6]||'').replace(/.*сотрудников\s*/i,'').trim()||org.defaultValue;dep.value=String(v[1][5]||v[3][0]).split(/\s+на\s+/i)[0].trim()
 lunch.value=top.match(/(\d+)\s*мин/i)?.[1]||30
 chief.value=String(v[3][36]||v[2][31]).replace(/.*:/,'').trim();chair.value=v[3][31]||'';econ.value=String(v[4][36]||v[4][31]).replace(/.*:/,'').trim()
 let foot=v.slice(data.length*3+i+2).map(r=>r.slice(0,45).join(' ')).join(' ')
@@ -456,7 +471,7 @@ if(auto)x.f='SUM(F'+(r+3)+':'+U.encode_col(days+4)+(r+3)+')'}})
 put(end+1,0,role3.value+'  __________________ '+head.value,20);put(end+1,20,role4.value+'  __________________ '+nurse.value,25)
 s['!ref']='A1:AS'+(end+4);s['!merges']=merges;s['!cols']=Array.from({length:45},(_,c)=>({wch:[4,6,5,16,22][c]||(c==43?15:c>=36?10:5.2),hidden:c===2||c===42||c>=days+5&&c<36}))
 s['!rows']=Array.from({length:end+4},(_,i)=>({hpt:i<8?[16,22,21,23,18,3,14,12][i]:i>=end?22:14}))
-let b=U.book_new();U.book_append_sheet(b,s,'График');U.book_append_sheet(b,U.aoa_to_sheet([['Должность','Таб. №','ФИО','Ставка','Основание','Контроль',...Array.from({length:days},(_,i)=>i+1),'Сутки','Режим','Перерыв','Сверхурочные','Без перерыва (дни)','Ручные итоги'],...rows.map(r=>[r.a[0][4],r.a[0][1],r.a[0][3],r.rate||0,profiles[r.p||0],stats(r).msg,...Array.from({length:days},(_,i)=>r.marks?.[5+i]||''),r.daily?'Да':'',regime(r),pauseOf(r),r.ot?'Да':'',Object.keys(r.fixed||{}).map(c=>c-4).join(','),[r.col+1,43].filter(c=>r.a[1][c]).join(',')])]),'Нормы');b.Sheets['Нормы']['!cols']=[40,12,25,10,60,45].map(wch=>({wch}));for(let name of b.SheetNames)b.Sheets[name]['!protect']={password:'159951'};return b}
+let b=U.book_new();U.book_append_sheet(b,s,'График');U.book_append_sheet(b,U.aoa_to_sheet([['Должность','Таб. №','ФИО','Ставка','Основание','Контроль',...Array.from({length:days},(_,i)=>i+1),'Сутки','Режим','Перерыв','Сверхурочные','Без перерыва (дни)','Ручные итоги','Правила перерыва'],...rows.map(r=>[r.a[0][4],r.a[0][1],r.a[0][3],r.rate||0,profiles[r.p||0],stats(r).msg,...Array.from({length:days},(_,i)=>r.marks?.[5+i]||''),r.daily?'Да':'',regime(r),pauseOf(r),r.ot?'Да':'',Object.keys(r.fixed||{}).map(c=>c-4).join(','),[r.col+1,43].filter(c=>r.a[1][c]).join(','),1])]),'Нормы');b.Sheets['Нормы']['!cols']=[40,12,25,10,60,45].map(wch=>({wch}));for(let name of b.SheetNames)b.Sheets[name]['!protect']={password:'159951'};return b}
 function exportBytes(){
 const C=XLSX.CFB,z=C.read(new Uint8Array(XLSX.write(build(),{type:'array',bookType:'xlsx'})),{type:'array'}),f=C.find(z,'/xl/worksheets/sheet1.xml')
 let xml=new TextDecoder().decode(new Uint8Array(f.content))
@@ -558,7 +573,7 @@ const draftFields=[month,org,dep,lunch,chief,chair,econ,head,nurse,...signRoles]
 let ready=false,hasDraft=false,timer,pending=null,conflict=false,lastSaved=null
 function draftMessage(text,error=false){draftState.textContent=text;draftState.style.color=error?'#a52727':'#146453'}
 function draftContent(){
-return JSON.stringify({needs:[docNeed.value,nurseNeed.value,sanNeed.value],values:draftFields.map(x=>x.value),category,rows:rows.map(({a,col,p,rate,mode,type,marks,daily,schedule,pause,ot,post,fixed})=>({a,col,p,rate,mode,type,marks,daily,schedule,pause,ot,post,fixed})),pending})}
+return JSON.stringify({needs:[docNeed.value,nurseNeed.value,sanNeed.value],values:draftFields.map(x=>x.value),category,rows:rows.map(({a,col,p,rate,mode,type,marks,daily,schedule,pause,ot,post,fixed,breakVersion,partTime})=>({a,col,p,rate,mode,type,marks,daily,schedule,pause,ot,post,fixed,breakVersion,partTime})),pending})}
 function storeDraft(){
 clearTimeout(timer);timer=null
 if(!ready||conflict)return
@@ -575,7 +590,7 @@ lastSaved=localStorage.getItem(draftKey)
 if(!lastSaved){reset();ready=true;return}
 let data=JSON.parse(lastSaved)
 if(!Array.isArray(data.rows)||!Array.isArray(data.values))throw Error()
-draftFields.forEach((x,i)=>x.value=data.values[i]??'')
+draftFields.forEach((x,i)=>x.value=data.values[i]??'');if(!org.value.trim())org.value=org.defaultValue;
 ;[docNeed.value,nurseNeed.value,sanNeed.value]=savedNeeds(data.needs);rows=data.rows;category=data.category;render()
 if(data.pending&&!data.pending.key.endsWith('-0-4')){let input=scrollBox.querySelector('[data-edit="'+data.pending.key+'"]')
 if(input){input.value=data.pending.value;input.dispatchEvent(new Event('change',{bubbles:true}))}}
