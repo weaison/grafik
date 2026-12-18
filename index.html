@@ -17,11 +17,11 @@
 <use href="#tree" x="125"/><use href="#tree" x="225" y="12"/><use href="#tree" x="642" y="9"/><use href="#tree" x="718"/></svg>
 <svg class="clinic" viewBox="0 0 48 48" role="img" aria-label="Больница"><rect width="48" height="48" rx="13" fill="#62e2c6"/><g stroke="#112f49" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M7 38H41M15 38V10H33V38M15 19H9V38M33 19H39V38M21 38V30H27V38M24 15V22M20.5 18.5H27.5M20 26H21M27 26H28"/></g></svg><button onclick="document.getElementById('helpBox').showModal()">? Справка</button><button id=fresh>＋ Новый</button><button onclick="file.click()">↑ Загрузить свой график</button><input hidden type=file id=file accept=".xls,.xlsx"><button class=main id=save>↓ Скачать график</button></header>
 <main><div class=bar style="padding:0"><small id="draftState" role="status" style="font-size:14px;color:#146453"></small></div>
-<section><label style="flex:0;min-width:195px">Месяц<input type=month id=month></label><label>Организация<input id=org value="ГБУЗ ЛРКБ ЛНР" placeholder="Название больницы"></label><label>Отделение<input id=dep placeholder="Начните писать название отделения"></label></section>
+<section><label style="flex:0;min-width:195px">Месяц<input type=month id=month></label><label>Организация<input id=org value="ГБУЗ ЛРКБ ЛНР" readonly style="background:#edf2f7"></label><label>Отделение<input id=dep placeholder="Начните писать название отделения"></label></section>
 <section><strong style="width:100%">Согласование и подписи</strong><label>Должность<input id="role0" value="Главный врач" style="margin-bottom:10px">ФИО<input id="chief" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role1" value="Председатель ПК" style="margin-bottom:10px">ФИО<input id="chair" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role2" value="Экономист" style="margin-bottom:10px">ФИО<input id="econ" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role3" value="Заведующий отделением" style="margin-bottom:10px">ФИО<input id="head" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role4" value="Старшая медсестра" style="margin-bottom:10px">ФИО<input id="nurse" placeholder="Иванов И. И. или И. И. Иванов"></label></section>
 <dialog id="helpBox" style="width:min(760px,94vw);max-height:85vh"><div class="bar" style="position:sticky;top:-22px;background:white"><strong style="margin-right:auto;font-size:19px">Справка</strong><button onclick="this.closest('dialog').close()">Закрыть ×</button></div><div class="links"><button onclick="openGuide('firstGuide')">Первый график</button><button onclick="openGuide('codeGuide')">Найти код</button><button onclick="openGuide('issuesGuide')">Не скачивается?</button></div>
 <details open id="firstGuide"><summary>Как составить первый график</summary><ol>
-<li>Выберите месяц и год в поле «Месяц» рядом с названием организации. По умолчанию указано «ГБУЗ ЛРКБ ЛНР». При необходимости измените название организации. Начните писать часть названия отделения и выберите подходящий вариант. Сначала укажите отделение, затем должность и ставку. Звёздочкой отмечены режимы из штатной выгрузки. При нескольких вариантах проверьте условия работы и выберите нужный. При смене ставки или отделения проверьте основание повторно. Если уже открыт другой график, сначала скачайте его. Кнопка «Новый» очищает черновик.</li>
+<li>Выберите месяц и год в поле «Месяц» рядом с названием организации. Организация закреплена за «ГБУЗ ЛРКБ ЛНР», в том числе при загрузке старого графика. Начните писать часть названия отделения и выберите подходящий вариант. Сначала укажите отделение, затем должность и ставку. Звёздочкой отмечены режимы из штатной выгрузки. При нескольких вариантах проверьте условия работы и выберите нужный. При смене ставки или отделения проверьте основание повторно. Если уже открыт другой график, сначала скачайте его. Кнопка «Новый» очищает черновик.</li>
 <li>В первой строке заполните табельный номер и ФИО сотрудника. Начните писать должность, например <strong>ст м/с</strong>. Выберите «Старшая медицинская сестра» из подсказок.</li>
 <li>В столбце «Ставка и норма, ч» выберите ставку, например 0,5. Затем укажите основание — сколько часов в неделю полагается на полную ставку. Проверьте его, даже если оно подставилось автоматически. Ниже выберите режим работы.</li>
 <li>Найдите нужное число месяца. Для примера выберите режим 5/2, введите <strong>0830</strong> в поле «С» и <strong>1700</strong> в «До». Нажмите Enter. В «Часы» появится <strong>8,00</strong> с учётом получасового перерыва.</li>
@@ -430,7 +430,7 @@ let meta=b.Sheets['Нормы'];if(meta){let list=U.sheet_to_json(meta,{header:1
 if(override>=0)for(let c of [r.col+1,43]){if(!String(l[override]||'').split(',').includes(String(c)))r.a[1][c]=''}
 r.breakVersion=Number(l[list[0].indexOf('Правила перерыва')])||0;r.rate=Number(l[3]);r.p=l[4]==='38 ч · режим 2'?8:Math.max(0,profiles.indexOf(l[4]))}})}
 docNeed.value=nurseNeed.value=sanNeed.value=0;jobFilter.value='';rows=data;category=v[i][38]||'по рапорту';month.value=yr+'-'+String(mi<0?1:mi+1).padStart(2,'0')
-org.value=String(v[0][5]||v[1][6]||'').replace(/.*сотрудников\s*/i,'').trim()||org.defaultValue;dep.value=String(v[1][5]||v[3][0]).split(/\s+на\s+/i)[0].trim()
+org.value=org.defaultValue;dep.value=String(v[1][5]||v[3][0]).split(/\s+на\s+/i)[0].trim()
 lunch.value=top.match(/(\d+)\s*мин/i)?.[1]||30
 chief.value=String(v[3][36]||v[2][31]).replace(/.*:/,'').trim();chair.value=v[3][31]||'';econ.value=String(v[4][36]||v[4][31]).replace(/.*:/,'').trim()
 let foot=v.slice(data.length*3+i+2).map(r=>r.slice(0,45).join(' ')).join(' ')
@@ -452,7 +452,7 @@ let cell={v:time?mins(v)/1440:String(v??''),t:time?'n':'s',s:{font:{name:'Times 
 if(time)cell.z='[h]:mm'
 s[U.encode_cell({r,c})]=cell;if(grid&&w*h>1)for(let y=r;y<r+h;y++)for(let x=c;x<c+w;x++)if(y!=r||x!=c)put(y,x,'');if(w*h>1)merges.push({s:{r,c},e:{r:r+h-1,c:c+w-1}});return cell}
 put(0,28,'У Т В Е Р Ж Д А Ю',13)
-put(1,6,'ГРАФИК РАБОТЫ СОТРУДНИКОВ  '+org.value,32)
+put(1,6,'ГРАФИК РАБОТЫ СОТРУДНИКОВ  '+org.defaultValue,32)
 put(2,21,role0.value,10);put(2,31,chief.value,13)
 put(3,0,dep.value,14);put(3,21,role1.value,10);put(3,31,chair.value,13)
 put(4,10,months[m-1].toUpperCase()+' '+y+' год',10);put(4,21,role2.value,10);put(4,31,econ.value,13)
@@ -590,7 +590,7 @@ lastSaved=localStorage.getItem(draftKey)
 if(!lastSaved){reset();ready=true;return}
 let data=JSON.parse(lastSaved)
 if(!Array.isArray(data.rows)||!Array.isArray(data.values))throw Error()
-draftFields.forEach((x,i)=>x.value=data.values[i]??'');if(!org.value.trim())org.value=org.defaultValue;
+draftFields.forEach((x,i)=>x.value=data.values[i]??'');org.value=org.defaultValue;
 ;[docNeed.value,nurseNeed.value,sanNeed.value]=savedNeeds(data.needs);rows=data.rows;category=data.category;render()
 if(data.pending&&!data.pending.key.endsWith('-0-4')){let input=scrollBox.querySelector('[data-edit="'+data.pending.key+'"]')
 if(input){input.value=data.pending.value;input.dispatchEvent(new Event('change',{bubbles:true}))}}
