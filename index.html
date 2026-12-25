@@ -46,7 +46,7 @@ header{font-size:14px}
 <section><label style="flex:0;min-width:195px">Месяц<input type=month id=month></label><label>Организация<input id=org value="ГБУЗ ЛРКБ ЛНР" readonly style="background:#edf2f7"></label><div class="unitWrap"><label>Отделение *<input id=dep required autocomplete=off placeholder="Начните писать название отделения"></label></div></section>
 <section><strong style="width:100%">Согласование и подписи</strong><label>Должность<input id="role0" value="Главный врач" style="margin-bottom:10px">ФИО<input id="chief" value="О. В. Вольман" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role1" value="Председатель ПК" style="margin-bottom:10px">ФИО<input id="chair" value="В. В. Валуйский" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role2" value="Экономист" style="margin-bottom:10px">ФИО<input id="econ" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role3" value="Заведующий отделением" style="margin-bottom:10px">ФИО<input id="head" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role4" value="Старшая медсестра" style="margin-bottom:10px">ФИО<input id="nurse" placeholder="Иванов И. И. или И. И. Иванов"></label></section>
 <dialog id="helpBox" style="width:min(760px,94vw);max-height:85vh"><div class="bar" style="position:sticky;top:-22px;background:white"><strong style="margin-right:auto;font-size:19px">Справка</strong><button onclick="this.closest('dialog').close()">Закрыть ×</button></div><div class="links"><button onclick="openGuide('firstGuide')">Первый график</button><button onclick="openGuide('codeGuide')">Найти код</button><button onclick="openGuide('issuesGuide')">Не скачивается?</button></div>
-<details><summary>Как включить пошаговую помощь</summary><p>При открытии страницы без выбранного отделения и после подтверждения «＋ Новый» первая подсказка появляется сама. Нажмите «К полю», чтобы начать ввод. Остальные шаги включаются только по кнопке «Нужна помощь?». Начните вводить название и выберите отделение из списка. Это откроет таблицу и позволит подобрать режим по должности и ставке. Если старый файл содержит другое название, уточните отделение вручную. Когда подходящих режимов несколько, основание нужно выбрать самостоятельно.</p><p>Для нового сотрудника нажмите «＋ Добавить сотрудника». Когда все сотрудники внесены, нажмите «К подписям». Чтобы включить пошаговую помощь, нажмите «Нужна помощь?» вверху страницы. В любом окне нажмите «Выключить подсказки», чтобы продолжить самостоятельно. Данные сохранятся. Подсказки можно снова включить той же кнопкой. После перезагрузки страницы первая подсказка снова доступна.</p></details><details open id="firstGuide"><summary>Как составить первый график</summary><ol>
+<details><summary>Как включить пошаговую помощь</summary><p>При открытии страницы без выбранного отделения и после подтверждения «＋ Новый» первая подсказка появляется сама. Нажмите «К полю», чтобы начать ввод. Остальные шаги включаются только по кнопке «Нужна помощь?». Начните вводить название и выберите отделение из списка. Это откроет таблицу и позволит подобрать режим по должности и ставке. Если старый файл содержит другое название, уточните отделение вручную. Когда подходящих режимов несколько, основание нужно выбрать самостоятельно.</p><p>Для нового сотрудника нажмите «＋ Добавить сотрудника». После ввода ФИО помощник покажет его в заголовке подсказок. В графе «Категория» проверьте, основная это работа или совместительство. Если выбор верный, нажмите «Далее», ничего менять не нужно. Когда все сотрудники внесены, нажмите «К подписям». Чтобы включить пошаговую помощь, нажмите «Нужна помощь?» вверху страницы. В любом окне нажмите «Выключить подсказки», чтобы продолжить самостоятельно. Данные сохранятся. Подсказки можно снова включить той же кнопкой. После перезагрузки страницы первая подсказка снова доступна.</p></details><details open id="firstGuide"><summary>Как составить первый график</summary><ol>
 <li>Выберите месяц и год в поле «Месяц» рядом с названием организации. Организация закреплена за «ГБУЗ ЛРКБ ЛНР», в том числе при загрузке старого графика. Начните писать часть названия отделения и выберите подходящий вариант. Сначала укажите отделение, затем должность и ставку. Звёздочкой отмечены режимы из штатной выгрузки. При нескольких вариантах проверьте условия работы и выберите нужный. При смене ставки или отделения проверьте основание повторно. Если уже открыт другой график, сначала скачайте его. Кнопка «Новый» очищает черновик.</li>
 <li>Нажмите на ячейку смены. Строка сотрудника подсветится светло-бирюзовым. Вверху выделится дата, а рамка покажет поле для ввода.</li>
 <li>В первой строке заполните табельный номер и ФИО сотрудника. Начните писать должность, например <strong>ст м/с</strong>. Выберите «Старшая медицинская сестра» из подсказок.</li>
@@ -431,7 +431,7 @@ return x}
 if(!k){row.inputs={};for(let c of [0,1,3,4])field(c,true);controls(cell(true),row)}
 cell().textContent=['С','До','Часы'][k]
 for(let c=5;c<5+days;c++){let x=field(c);if(k==2)row.inputs[c]=x}
-if(!k){let sel=document.createElement('select');['Основная',category,'Совм. врем.'].forEach((t,i)=>sel.add(new Option(t,36+i*2)));if(row.ot){sel.add(new Option('Сверхурочные',36));sel.selectedIndex=3;sel.disabled=true}else sel.value=row.col;sel.onchange=()=>{row.col=+sel.value;changeSchedule(row,regime(row),row.pause||0);if(child(row)){let extra=rows[index+1];extra.partTime=row.col!==36;changeSchedule(extra,regime(extra),extra.pause||0)}render()};cell(true).append(sel);output=row.out=cell(true);output.className='sum';output.textContent=total(a);row.extraFields={}
+if(!k){let sel=document.createElement('select');['Основная',category,'Совм. врем.'].forEach((t,i)=>sel.add(new Option(t,36+i*2)));if(row.ot){sel.add(new Option('Сверхурочные',36));sel.selectedIndex=3;sel.disabled=true}else sel.value=row.col;sel.onchange=()=>{row.col=+sel.value;changeSchedule(row,regime(row),row.pause||0);if(child(row)){let extra=rows[index+1];extra.partTime=row.col!==36;changeSchedule(extra,regime(extra),extra.pause||0)}render()};row.employmentSelect=sel;cell(true).append(sel);output=row.out=cell(true);output.className='sum';output.textContent=total(a);row.extraFields={}
 for(let key of ['night','holiday']){
 let x=document.createElement('input');x.inputMode='decimal';x.style.minWidth='85px'
 row.extraFields[key]=x;cell(true).append(x)
@@ -717,7 +717,7 @@ function filterJobs(){let show=rows.map(r=>matchWords(r.a[0][4],jobFilter.value)
 for(let tr of scrollBox.querySelectorAll('tbody tr'))tr.hidden=!show[tr.dataset.idx]
 filterStatus.textContent=jobFilter.value?'Видно '+show.filter(Boolean).length+' из '+rows.length+' · в Excel попадут все строки':''}
 jobFilter.oninput=filterJobs
-let touring=false,pointed=null,stage='',finishedPeople=false,seenModes=new WeakSet(),tourTimer
+let touring=false,pointed=null,stage='',finishedPeople=false,seenModes=new WeakSet(),seenEmployment=new WeakSet(),tourTimer
 function introUnit(){
   stopCoach()
   if(validUnit())return
@@ -762,28 +762,29 @@ if(!validUnit())return tip(dep,'dep','Выберите отделение','На
 if(!rows.length)return tip(addPerson,'add','Добавьте сотрудника','Нажмите «＋ Добавить сотрудника». Откроется первая строка.','')
 for(let [i,r] of rows.entries()){
 if(r.ot)continue
-let field=(k,c)=>scrollBox.querySelector('[data-edit="'+i+'-'+k+'-'+c+'"]'),sel=r.controls.querySelectorAll('select'),person='Сотрудник '+(i+1)+' · '
+let field=(k,c)=>scrollBox.querySelector('[data-edit="'+i+'-'+k+'-'+c+'"]'),sel=r.controls.querySelectorAll('select'),person=(r.a[0][3].trim()||'Сотрудник '+(i+1))+' · '
 if(!r.a[0][3].trim())return tip(field(0,3),'fio',person+'ФИО','Введите фамилию и инициалы. Например, Иванова А. В. Затем нажмите «Далее».')
 if(!r.a[0][4].trim())return tip(field(0,4),'job',person+'должность','Начните писать должность и выберите её из подсказок вашего отделения.')
 if(!r.rate)return tip(sel[0],'rate',person+'ставка','Выберите долю ставки. Например, 1 или 0,5.','')
 if(!r.p)return tip(sel[1],'basis',person+'основание','Выберите подтверждённую рабочую неделю. Звёздочкой отмечены варианты из 1С.','')
 let worked=r.a[2].slice(5,5+days).some(v=>mins(v)>0)
 if(!worked&&!seenModes.has(r)&&!r.skipTour)return tip(sel[2],'mode',person+'режим','Проверьте основание и график. Для пятидневки оставьте 5/2, для других смен выберите нужный режим.','Далее',()=>{seenModes.add(r);walk()})
+if(!seenEmployment.has(r))return tip(r.employmentSelect,'employment',person+'вид занятости','Обязательно проверьте, что выбрано в графе «Категория» — основная работа или совместительство. Если всё верно, просто нажмите «Далее».','Далее',()=>{seenEmployment.add(r);walk()})
 let c=5
 while(c<days+5&&!emptyDay(r,c)&&!(r.a[0][c]&&!r.a[1][c]))c++
 if(!r.skipTour&&!worked&&c<days+5){
-if(r.a[0][c]&&!r.a[1][c])return tip(field(1,c),'end','Введите окончание смены','В строке «До» введите, например, 1700. Проверьте часы после ввода.')
-return tip(field(0,c),'time','Заполните смены','Выберите нужную дату. В «С» введите 0830, в «До» — 1700. Можно ввести «сутки» или «ночь». Для пятидневки есть кнопка «Заполнить месяц (5/2)».','Пропустить',()=>{r.skipTour=true;walk()})
+if(r.a[0][c]&&!r.a[1][c])return tip(field(1,c),'end',person+'Введите окончание смены','В строке «До» введите, например, 1700. Проверьте часы после ввода.')
+return tip(field(0,c),'time',person+'Заполните смены','Выберите нужную дату. В «С» введите 0830, в «До» — 1700. Можно ввести «сутки» или «ночь». Для пятидневки есть кнопка «Заполнить месяц (5/2)».','Пропустить',()=>{r.skipTour=true;walk()})
 }
 }
 if(!finishedPeople)return tip(addPerson,'more','Есть ещё сотрудники?','Заполните остальные дни. Для следующего сотрудника нажмите «＋ Добавить сотрудника». Если все внесены, переходите к подписям.','К подписям',()=>{finishedPeople=true;walk()})
 for(let [i,el] of [[0,chief],[1,chair],[3,head],[4,nurse]])if(!signatureOK(el.value))return tip(el,'sign',signRoles[i].value||signRoles[i].defaultValue,'Введите фамилию и оба инициала, например И. И. Иванов. Поле экономиста необязательно.')
 let bad=rows.find(r=>stats(r).issue||stats(r).over)
-if(bad)return tip(bad.info,'problem','Проверьте строку '+(rows.indexOf(bad)+1),stats(bad).msg,'Проверить снова')
+if(bad)return tip(bad.info,'problem',(bad.a[0][3].trim()||'Сотрудник '+(rows.indexOf(bad)+1))+' · проверьте строку',stats(bad).msg,'Проверить снова')
 tip(save,'save','Скачайте график','Сверьте месяц, табельные номера и итоги. Нажмите «Скачать график», чтобы сохранить Excel.','')
 }
 function later(){if(touring){clearTimeout(tourTimer);tourTimer=setTimeout(walk,70)}}
-tourBtn.onclick=()=>{if(touring)return stopCoach();touring=true;finishedPeople=false;seenModes=new WeakSet();jobFilter.value='';filterJobs();for(let r of rows)delete r.skipTour;walk()}
+tourBtn.onclick=()=>{if(touring)return stopCoach();touring=true;finishedPeople=false;seenModes=new WeakSet();seenEmployment=new WeakSet();jobFilter.value='';filterJobs();for(let r of rows)delete r.skipTour;walk()}
 coachExit.onclick=stopCoach
 for(const button of document.querySelectorAll('.leaveHelp')){
   button.onclick=()=>{
