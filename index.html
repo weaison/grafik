@@ -49,11 +49,29 @@ header{font-size:14px}
 
 #fresh{display:inline-flex;align-items:center;gap:6px;margin-left:auto;border:0;color:#52647a;background:transparent;font-size:14px;font-weight:500;padding:7px 9px}
 #fresh:hover,#fresh:focus-visible{color:#973e34;background:#fff1ee}
-#t12Current{color:#075e54;background:#e4f6f1;border-color:#94cfc1}
-#t12Current[aria-pressed=true]{background:#087866;color:white}
-#t12Current[aria-pressed=true]::before{content:'✓ '}
+
+
+
 #t12Dialog [hidden]{display:none}
 #t12Source{display:block;color:#405570;font-size:15px;margin:8px 0}
+
+#t12Dialog{width:min(490px,94vw);padding:clamp(16px,4vw,26px);font:16px/1.45 "Segoe UI",sans-serif}
+#t12Dialog::backdrop{background:#10274640}
+.t12Head,#t12Ready label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.t12Head h2{margin:0;font-size:21px;outline:none}
+.t12Head button{padding:0 6px;border:0;font-size:25px;color:#536980}
+.t12Base{margin:18px 0 8px;padding:14px 16px;background:#eff5f8;border-radius:10px}
+#t12Source{font-size:17px;color:#193555;margin:0;overflow-wrap:anywhere}
+#t12Upload{margin:6px 0}
+#t12Dialog #t12Main{font-size:15px}
+#t12Dialog #t12Current,#t12Dialog #t12Add{border:0;background:transparent;color:#086b60;font-weight:500;font-size:16px;text-align:left;padding:7px 0}
+#t12Dialog #t12Current:hover,#t12Dialog #t12Add:hover{text-decoration:underline}
+#t12Order:empty,#t12Status:empty{display:none}
+#t12Ready{border-top:1px solid #dce5ed;margin-top:12px}
+#t12Ready label{display:flex;flex-wrap:wrap;font-weight:400}
+#t12Ready #t12Date{width:165px;margin:0;padding:7px}
+#t12Result button{width:100%;padding:12px}
+#t12Status,#t12Hint{font-weight:400;color:#415673}
 </style>
 <header><svg aria-hidden="true" class="campus" viewBox="0 0 900 112" preserveAspectRatio="xMidYMax slice"><defs>
 <pattern id="ward" width="23" height="17" patternUnits="userSpaceOnUse"><path fill="#92d5e0" d="M3 3h14v9H3z"/><path stroke="#265473" d="M10 3v9"/></pattern>
@@ -75,7 +93,7 @@ header{font-size:14px}
 <dialog id="helpBox" style="width:min(760px,94vw);max-height:85vh"><div class="bar" style="position:sticky;top:-22px;background:white"><strong style="margin-right:auto;font-size:19px">Справка</strong><button onclick="this.closest('dialog').close()">Закрыть ×</button></div><div class="links"><button onclick="openGuide('firstGuide')">Первый график</button><button onclick="openGuide('codeGuide')">Найти код</button><button onclick="openGuide('issuesGuide')">Не скачивается?</button></div>
 <details><summary>Как сформировать табель Т-12</summary>
 <ol><li>Если основной график уже открыт на сайте, повторно загружать его не нужно. Текущий черновик останется на месте.</li>
-<li>Вверху нажмите «Графики и табель» → «Табель». Проверьте отделение и месяц. Кнопка с галочкой «Использовать открытый график» означает, что будут учтены текущие правки. Нажмите её повторно, чтобы выбрать другой график из Excel. Если открыт дополнительный график, выберите основной файл и нажмите «Добавить открытый график последним». Нажмите «＋ Добавить дополнительный график» и выберите один или несколько файлов за тот же месяц и отделение. Расположите их стрелками от раннего к последнему. Если одна и та же строка менялась несколько раз, используется вся строка из последнего файла, включая пустые дни. Проверьте, что в нём сохранены нужные предыдущие изменения. Нажмите «Сверить графики».</li>
+<li>Вверху нажмите «Графики и табель» → «Табель». Проверьте отделение и месяц. Открытый основной график используется автоматически. Чтобы заменить его, нажмите «Выбрать другой график из Excel». Если открыт дополнительный график, выберите основной файл и нажмите «Добавить открытый график последним». Нажмите «＋ Добавить дополнительный график» и выберите один или несколько файлов за тот же месяц и отделение. Расположите их стрелками от раннего к последнему. Если одна и та же строка менялась несколько раз, используется вся строка из последнего файла, включая пустые дни. Проверьте, что в нём сохранены нужные предыдущие изменения. Сверка запускается автоматически при открытии, выборе, удалении и перестановке файлов. Если есть ошибка, прочтите сообщение и исправьте её. После успешной проверки появятся дата и кнопка «Скачать табель».</li>
 <li>Проверьте отделение и месяц. Изменённые строки заменяют прежние целиком. Новые сотрудники добавляются в конец. Уволенные до начала месяца исключаются. У остальных сохраняются записи до последнего дня работы включительно.</li>
 <li>Номер документа равен номеру месяца. Дата составления по умолчанию — текущая дата на компьютере при сверке графиков. Её можно изменить перед скачиванием. Нажмите «Скачать табель». Если строк больше 41, скачайте все части.</li>
 <li>Первый лист — обложка, второй — рабочие дни. В верхней ячейке указаны минуты или буквенный код, в нижней — целые часы. Целые часы показываются без нулей после запятой. Например, 151 означает 151 час, а 151,30 — 151 час 30 минут. Итоги рассчитаны при выгрузке. Основная работа, совместительство и сверхурочные идут отдельными строками.</li>
@@ -124,20 +142,21 @@ header{font-size:14px}
   </div>
 </dialog>
 <dialog id="t12Dialog" aria-labelledby="t12Title">
-<h2 id="t12Title">Табель рабочего времени</h2>
-<p><strong>1. Основной график</strong></p>
-<button id="t12Current" aria-pressed="false">Использовать открытый график</button>
-<span id="t12Source"></span>
-<label id="t12Upload">Выбрать основной график из Excel<input type="file" id="t12Main" accept=".xlsx"></label>
-<strong>2. Дополнительные графики, если есть</strong>
-<p>Добавляйте от раннего к последнему. Для одной и той же должности сотрудника берём всю строку из последнего файла.</p>
-<ol id="t12Order"></ol><input hidden type="file" id="t12Extra" multiple accept=".xlsx">
-<button onclick="t12Extra.click()">＋ Добавить дополнительный график</button>
-<button id="t12Prepare" class="main">Сверить графики</button>
+<div class="t12Head"><h2 id="t12Title" tabindex="-1" autofocus>Табель рабочего времени</h2><button aria-label="Закрыть" onclick="t12Dialog.close()">×</button></div>
+<div class="t12Base">
+<strong id="t12Source"></strong>
+<label id="t12Upload">Выберите основной график Excel<input type="file" id="t12Main" accept=".xlsx"></label>
+<button id="t12Current"></button>
+</div>
+<input hidden type="file" id="t12Extra" multiple accept=".xlsx">
+<button id="t12Add" onclick="t12Extra.click()">＋ Добавить дополнительный график</button>
+<ol id="t12Order"></ol>
+<p id="t12Hint" hidden>Расположите файлы от раннего к последнему. При повторении сотрудника берём его строку из последнего файла.</p>
 <p id="t12Status" role="status"></p>
+<div id="t12Ready" hidden>
 <label>Дата составления<input type="date" required id="t12Date"></label>
-<p>Проверьте фактические явки перед подписанием. Пустые дни останутся пустыми.</p>
-<div class="bar"><span id="t12Result"></span><button onclick="t12Dialog.close()">Закрыть</button></div>
+<div id="t12Result"></div>
+</div>
 </dialog>
 <article><div class=bar><input type=search id=jobFilter placeholder="⌕ Фильтр по должности"><span id=filterStatus></span><strong id=counter></strong><button id=postBtn class=postOff>◷ Пост 24/7</button><button id=addPerson class=main onclick="if(!month.value){month.focus();alert('Сначала выберите месяц.');return}jobFilter.value='';add();render();scrollBox.scrollLeft=0;scrollBox.scrollTop=scrollBox.scrollHeight;scrollBox.querySelectorAll('.pin textarea')[rows.length-1].focus({preventScroll:true})">＋ Добавить сотрудника</button><button onclick="scrollBox.scrollLeft=scrollBox.scrollLeft?0:scrollBox.scrollWidth">Начало / Конец ↔</button></div><dialog id=weekDialog><h2>Заполнение месяца по графику 5/2</h2><strong id=weekName></strong><p id=weekIntro></p><div class=bar><label>С<input id=weekStart inputmode=numeric placeholder="08:00"></label><label>До<input id=weekEnd inputmode=numeric placeholder="16:18"></label></div><p id=weekPreview></p><div class=bar><button class=main id=weekApply>Да, заполнить</button><button onclick="weekDialog.close()">Отмена</button></div></dialog><div id=scroll></div></article>
 <footer><button type="button" aria-haspopup="dialog" aria-controls="helpBox" onclick="document.getElementById('helpBox').showModal()">Справка</button></footer></main><aside id=coach hidden aria-live="polite"><button id=coachExit aria-label="Завершить обучение">×</button><strong id=coachTitle></strong><div id=coachText></div><button id=coachNext>Далее</button><button class="leaveHelp" type="button">Выключить подсказки</button></aside>
@@ -1159,7 +1178,8 @@ function makeT12(main,list,date,start){
 const extraSchedules=[]
 let t12Revision=0
 function drawExtraSchedules(){
- clearT12()
+ refreshT12()
+ t12Hint.hidden=extraSchedules.length<2
  t12Order.replaceChildren()
  extraSchedules.forEach((file,i)=>{
    const li=document.createElement('li')
@@ -1178,35 +1198,36 @@ function drawExtraSchedules(){
    t12Order.append(li)
  })
 }
-function clearT12(){t12Revision++;t12Result.replaceChildren();t12Status.textContent='';t12Date.value=''}
-t12Main.onchange=clearT12
+function clearT12(){t12Revision++;t12Ready.hidden=true;t12Result.replaceChildren();t12Status.textContent=''}
+t12Main.onchange=refreshT12
 t12Extra.onchange=()=>{
  for(const file of t12Extra.files)extraSchedules.push(file)
  t12Extra.value=''
  drawExtraSchedules()
 }
+let currentT12=false
 function useCurrentSchedule(active){
- clearT12()
- t12Current.setAttribute('aria-pressed',String(active))
+ currentT12=active
  t12Upload.hidden=active&&!supplement
- const period=month.value.split('-')
- const desc=dep.value+' · '+months[Number(period[1])-1]+' '+period[0]
- t12Source.textContent=t12Current.hidden?'Откройте график на сайте или выберите файл ниже.':
-   supplement?desc+' · Открыт дополнительный график. '+(active?'Применим его последним. Выберите основной файл ниже.':'Для него нужен основной файл Excel.'):
-   desc+(active?' · Повторная загрузка не нужна. Чтобы выбрать файл, нажмите кнопку ещё раз.':'')
+ t12Current.textContent=supplement?(active?'Не учитывать открытый график':'Добавить открытый график последним'):(active?'Выбрать другой график из Excel':'Вернуться к открытому графику')
+ refreshT12()
 }
-t12Current.onclick=()=>useCurrentSchedule(t12Current.getAttribute('aria-pressed')!=='true')
+t12Current.onclick=()=>useCurrentSchedule(!currentT12)
 t12Open.onclick=()=>{
  t12Current.hidden=!validUnit()||!month.value||!rows.some(r=>r.a[0][3].trim())
- t12Current.textContent=supplement?'Добавить открытый график последним':'Использовать открытый график'
- useCurrentSchedule(!t12Current.hidden&&!supplement)
  t12Dialog.showModal()
+ useCurrentSchedule(!t12Current.hidden&&!supplement)
 }
-t12Dialog.onclose=()=>{extraSchedules.length=0;drawExtraSchedules();t12Main.value=t12Extra.value=''}
-t12Prepare.onclick=async()=>{
+t12Dialog.onclose=()=>{extraSchedules.length=0;drawExtraSchedules();t12Main.value=t12Extra.value=t12Date.value=''}
+async function refreshT12(){
  clearT12()
- const current=t12Current.getAttribute('aria-pressed')==='true'
- if((!current||supplement)&&!t12Main.files.length){t12Status.textContent='Выберите основной график.';return}
+ if(!t12Dialog.open)return
+ const current=currentT12
+ const [year,m]=month.value.split('-')
+ const desc=dep.value+' · '+months[Number(m)-1]+' '+year
+ t12Source.textContent=current&&!supplement?desc:supplement&&!t12Current.hidden?'Открыт дополнительный график · '+desc+(current?' (учтём последним)':''):''
+ if((!current||supplement)&&!t12Main.files.length)return
+ t12Status.textContent='Проверяем графики…'
  const rev=t12Revision
  const read=async(input,extra)=>readT12Schedule(XLSX.read(await input.arrayBuffer(),{type:'array'}),extra)
  try{
@@ -1228,8 +1249,10 @@ t12Prepare.onclick=async()=>{
    const list=combineT12(main,extras)
    if(!list.length)throw Error('Нет сотрудников для табеля.')
    const today=new Date()
-   t12Date.value=[today.getFullYear(),today.getMonth()+1,today.getDate()].map(n=>String(n).padStart(2,'0')).join('-')
-   t12Status.textContent=main.unit+' · '+months[main.m-1]+' '+main.y+' · документ № '+main.m+' · дополнительных графиков: '+extras.length+' · строк: '+list.length
+   t12Date.value||=[today.getFullYear(),today.getMonth()+1,today.getDate()].map(n=>String(n).padStart(2,'0')).join('-')
+   t12Source.textContent=main.unit+' · '+months[main.m-1]+' '+main.y
+   t12Status.textContent=current&&supplement?'Открытый дополнительный график учтён последним.':''
+   t12Ready.hidden=false
    for(let i=0;i<list.length;i+=t12Slots.length){
      const btn=document.createElement('button'),suffix=list.length>t12Slots.length?' · часть '+(1+i/t12Slots.length):''
      btn.className='main';btn.textContent='Скачать табель'+suffix
