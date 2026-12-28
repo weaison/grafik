@@ -78,7 +78,7 @@ header{font-size:14px}
 <li>Вверху нажмите «Графики и табель» → «Табель». Проверьте отделение и месяц. Кнопка с галочкой «Использовать открытый график» означает, что будут учтены текущие правки. Нажмите её повторно, чтобы выбрать другой график из Excel. Если открыт дополнительный график, выберите основной файл и нажмите «Добавить открытый график последним». Нажмите «＋ Добавить дополнительный график» и выберите один или несколько файлов за тот же месяц и отделение. Расположите их стрелками от раннего к последнему. Если одна и та же строка менялась несколько раз, используется вся строка из последнего файла, включая пустые дни. Проверьте, что в нём сохранены нужные предыдущие изменения. Нажмите «Сверить графики».</li>
 <li>Проверьте отделение и месяц. Изменённые строки заменяют прежние целиком. Новые сотрудники добавляются в конец. Уволенные до начала месяца исключаются. У остальных сохраняются записи до последнего дня работы включительно.</li>
 <li>Номер документа равен номеру месяца. Дата составления по умолчанию — текущая дата на компьютере при сверке графиков. Её можно изменить перед скачиванием. Нажмите «Скачать табель». Если строк больше 41, скачайте все части.</li>
-<li>Первый лист — обложка, второй — рабочие дни. В верхней ячейке указаны минуты или буквенный код, в нижней — целые часы. Итог 7,30 означает 7 часов 30 минут. Итоги рассчитаны при выгрузке. Основная работа, совместительство и сверхурочные идут отдельными строками.</li>
+<li>Первый лист — обложка, второй — рабочие дни. В верхней ячейке указаны минуты или буквенный код, в нижней — целые часы. Целые часы показываются без нулей после запятой. Например, 151 означает 151 час, а 151,30 — 151 час 30 минут. Итоги рассчитаны при выгрузке. Основная работа, совместительство и сверхурочные идут отдельными строками.</li>
 <li>Перед подписанием сверьте табель с фактическими явками. Пустая дата не считается выходным автоматически. Отметьте выходной буквой «В» в графике. Если для работы указаны и минуты, и код, в верхней ячейке будут минуты.</li></ol></details>
 <details><summary>Как оформить дополнительный график</summary>
 <ol><li>Сохраните текущую работу. Нажмите «Графики и табель» → «Дополнительный график» вверху. В открывшемся окне нажмите «Выбрать основной график». Найдите на компьютере файл Excel за нужный месяц и нажмите «Открыть». Проверьте месяц, отделение и ставки. Для старого файла без настроек проверьте основания вручную.</li>
@@ -981,6 +981,20 @@ function t12File(pages){
  const read=(a,i)=>view(a).getUint16(i,true)
  const write=(a,i,n)=>view(a).setUint16(i,n,true)
  const parts=[],bounds=[]
+ // Для чисел создаём копии стилей, не меняя рамки, шрифты и заливки бланка.
+ const formats=[],added=new Map()
+ let insertAt=0
+ function numericStyle(style,value){
+   const fmt=Number.isInteger(value)?1:2 // 0 или 0.00 (часы и минуты)
+   const key=style+'-'+fmt
+   if(!added.has(key)){
+     const xf=formats[style].slice()
+     write(xf,6,fmt)
+     xf[13]|=4
+     added.set(key,{index:formats.length+added.size,xf})
+   }
+   return added.get(key).index
+ }
  let sheet=-1,size=0
  function emit(a){parts.push(a);size+=a.length}
  function cell(r,c,style,v){
@@ -1007,7 +1021,9 @@ function t12File(pages){
    for(const [r,cols] of group){
      for(const [c,v] of edits[sheet-1].get(r)||[]){
        const old=cols.get(c)
-       cols.set(c,cell(r,c,old?read(old,8):0,v))
+       let style=old?read(old,8):0
+       if(sheet===2&&r>=12&&r<117&&typeof v==='number')style=numericStyle(style,v)
+       cols.set(c,cell(r,c,style,v))
      }
      for(const c of [...cols.keys()].sort((a,b)=>a-b))emit(cols.get(c))
    }
@@ -1017,6 +1033,7 @@ function t12File(pages){
    const type=read(raw,pos),len=read(raw,pos+2),a=raw.slice(pos,pos+4+len)
    pos+=len+4
    if(type===0x809){if(++sheet>0)view(bounds[sheet-1]).setUint32(4,size,true)}
+   if(sheet===0&&type===0xe0){formats.push(a);insertAt=parts.length+1}
    if(type===0x85)bounds.push(a)
    if(sheet>0){
      if(type===0x20b)continue
@@ -1038,6 +1055,11 @@ function t12File(pages){
    }
    emit(a)
  }
+ const styles=Array.from(added.values(),entry=>entry.xf)
+ const shift=styles.reduce((n,a)=>n+a.length,0)
+ parts.splice(insertAt,0,...styles)
+ size+=shift
+ for(const bound of bounds)view(bound).setUint32(4,view(bound).getUint32(4,true)+shift,true)
  const wb=new Uint8Array(size);let offset=0
  for(const a of parts){wb.set(a,offset);offset+=a.length}
  const C=XLSX.CFB,file=C.utils.cfb_new()
