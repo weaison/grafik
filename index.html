@@ -24,6 +24,14 @@ th.currentDay{background:#c9f1e8;color:#064e45;box-shadow:inset 0 -3px #087866}
 td[data-day] input:focus{outline:2px solid #006655}
 td .dayCode{color:#165388;background:#e8f2fc;font-size:13px;padding:3px}
 header{font-size:14px}
+
+#extraIntro{width:min(510px,94vw);font:17px/1.5 "Segoe UI",sans-serif}
+#extraIntro h2{margin:0;font-size:22px;line-height:1.25;color:#075e54}
+#extraIntro p{margin:12px 0}
+#extraIntro::backdrop{background:#10274640}
+.extraActions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.extraActions button{font-size:16px;min-height:46px;padding:10px 16px}
+@media(max-width:470px){.extraActions button{width:100%}}
 </style>
 <header><svg aria-hidden="true" class="campus" viewBox="0 0 900 112" preserveAspectRatio="xMidYMax slice"><defs>
 <pattern id="ward" width="23" height="17" patternUnits="userSpaceOnUse"><path fill="#92d5e0" d="M3 3h14v9H3z"/><path stroke="#265473" d="M10 3v9"/></pattern>
@@ -38,13 +46,13 @@ header{font-size:14px}
 <path fill="#89f5dc" d="M428 31H439V42H450V53H439V64H428V53H417V42H428Z"/>
 <path d="M360 20H508M407 75H461M392 87H476" stroke="#bceff2" stroke-width="4"/><path fill="#85c3d6" d="M409 92H458V112H409Z"/><path stroke="#1b4463" stroke-width="2" d="M433 92V112M420 92V112M446 92V112"/>
 <use href="#tree" x="125"/><use href="#tree" x="225" y="12"/><use href="#tree" x="642" y="9"/><use href="#tree" x="718"/></svg>
-<svg class="clinic" viewBox="0 0 48 48" role="img" aria-label="Больница"><rect width="48" height="48" rx="13" fill="#62e2c6"/><g stroke="#112f49" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M7 38H41M15 38V10H33V38M15 19H9V38M33 19H39V38M21 38V30H27V38M24 15V22M20.5 18.5H27.5M20 26H21M27 26H28"/></g></svg><button id=tourBtn>Нужна помощь?</button><button id=fresh>＋ Новый</button><button onclick="file.click()">↑ Загрузить свой график</button><button onclick="extraFile.click()" title="Загрузить исходный Excel и оформить изменения">Дополнительный график</button><input hidden type=file id=extraFile accept=".xls,.xlsx"><input hidden type=file id=file accept=".xls,.xlsx"><button class=main id=save>↓ Скачать график</button></header>
+<svg class="clinic" viewBox="0 0 48 48" role="img" aria-label="Больница"><rect width="48" height="48" rx="13" fill="#62e2c6"/><g stroke="#112f49" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M7 38H41M15 38V10H33V38M15 19H9V38M33 19H39V38M21 38V30H27V38M24 15V22M20.5 18.5H27.5M20 26H21M27 26H28"/></g></svg><button id=tourBtn>Нужна помощь?</button><button id=fresh>＋ Новый</button><button onclick="file.click()">↑ Загрузить свой график</button><button aria-haspopup="dialog" onclick="extraIntro.showModal()" title="Загрузить исходный Excel и оформить изменения">Дополнительный график</button><input hidden type=file id=extraFile accept=".xls,.xlsx"><input hidden type=file id=file accept=".xls,.xlsx"><button class=main id=save>↓ Скачать график</button></header>
 <main><div class=bar style="padding:0"><strong hidden id="extraStatus" style="color:#076859"></strong><small id="draftState" role="status" style="font-size:14px;color:#146453"></small></div>
 <section><label style="flex:0;min-width:195px">Месяц<input type=month id=month></label><label>Организация<input id=org value="ГБУЗ ЛРКБ ЛНР" readonly style="background:#edf2f7"></label><div class="unitWrap"><label>Отделение *<input id=dep required autocomplete=off placeholder="Начните писать название отделения"></label></div></section>
 <section><strong style="width:100%">Согласование и подписи</strong><label>Должность<input id="role0" value="Главный врач" style="margin-bottom:10px">ФИО<input id="chief" value="О. В. Вольман" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role1" value="Председатель ПК" style="margin-bottom:10px">ФИО<input id="chair" value="В. В. Валуйский" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role2" value="Экономист" style="margin-bottom:10px">ФИО<input id="econ" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role3" value="Заведующий отделением" style="margin-bottom:10px">ФИО<input id="head" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role4" value="Старшая медсестра" style="margin-bottom:10px">ФИО<input id="nurse" placeholder="Иванов И. И. или И. И. Иванов"></label></section>
 <dialog id="helpBox" style="width:min(760px,94vw);max-height:85vh"><div class="bar" style="position:sticky;top:-22px;background:white"><strong style="margin-right:auto;font-size:19px">Справка</strong><button onclick="this.closest('dialog').close()">Закрыть ×</button></div><div class="links"><button onclick="openGuide('firstGuide')">Первый график</button><button onclick="openGuide('codeGuide')">Найти код</button><button onclick="openGuide('issuesGuide')">Не скачивается?</button></div>
 <details><summary>Как оформить дополнительный график</summary>
-<ol><li>Сохраните текущую работу. Нажмите «Дополнительный график» вверху и выберите исходный Excel. Проверьте месяц, отделение и ставки. Для старого файла без настроек проверьте основания вручную.</li>
+<ol><li>Сохраните текущую работу. Нажмите «Дополнительный график» вверху. В открывшемся окне нажмите «Выбрать основной график». Найдите на компьютере файл Excel за нужный месяц и нажмите «Открыть». Проверьте месяц, отделение и ставки. Для старого файла без настроек проверьте основания вручную.</li>
 <li>Исправляйте смены прямо в строке сотрудника. Все часы оставшихся смен уже учтены. Чтобы перенести смену, сначала уберите прежнюю. Число рабочих дат можно увеличить, если хватает часов по месячной норме. Дни считаются по датам с положительными часами. Добавить сверхурочные в этом режиме нельзя.</li>
 <li>Для нового сотрудника нажмите «＋ Добавить сотрудника». Для уволенного нажмите «Увольнение» под ставкой и введите последний день работы включительно. Введите 0, если он уволен до начала месяца. Последующие записи удалятся. Отменить увольнение можно в текущем черновике.</li>
 <li>Проверьте счётчик над таблицей и подписи. Нажмите «Скачать график». В файле будут только новые и изменённые сотрудники со всеми сменами за месяц, включая связанные сверхурочные строки. Этот файл заменяет их прежние строки. Не прибавляйте его часы к исходным.</li>
@@ -74,6 +82,18 @@ header{font-size:14px}
 <details><summary id="postPeople"></summary><div id="postList"></div></details>
 <p id="postSummary"></p><div id="postReport"></div>
 <small>Проверяются интервалы «С» и «До» за весь месяц, включая выходные. Время обеда внутри смены неизвестно. Соседние месяцы не подгружаются.</small></dialog>
+
+<dialog id="extraIntro" aria-labelledby="extraHeading" aria-describedby="extraInstructions">
+  <h2 id="extraHeading">Выберите основной график</h2>
+  <div id="extraInstructions">
+    <p>Найдите на компьютере файл Excel с основным графиком вашего отделения за нужный месяц.</p>
+    <p>Мы загрузим сотрудников и их смены. Вы сможете внести изменения и скачать дополнительный график отдельным файлом.</p>
+  </div>
+  <div class="extraActions">
+    <button class="main" autofocus onclick="extraIntro.close();extraFile.click()">Выбрать основной график</button>
+    <button onclick="extraIntro.close()">Отмена</button>
+  </div>
+</dialog>
 <article><div class=bar><input type=search id=jobFilter placeholder="⌕ Фильтр по должности"><span id=filterStatus></span><strong id=counter></strong><button id=postBtn class=postOff>◷ Пост 24/7</button><button id=addPerson class=main onclick="if(!month.value){month.focus();alert('Сначала выберите месяц.');return}jobFilter.value='';add();render();scrollBox.scrollLeft=0;scrollBox.scrollTop=scrollBox.scrollHeight;scrollBox.querySelectorAll('.pin textarea')[rows.length-1].focus({preventScroll:true})">＋ Добавить сотрудника</button><button onclick="scrollBox.scrollLeft=scrollBox.scrollLeft?0:scrollBox.scrollWidth">Начало / Конец ↔</button></div><dialog id=weekDialog><h2>Заполнение месяца по графику 5/2</h2><strong id=weekName></strong><p id=weekIntro></p><div class=bar><label>С<input id=weekStart inputmode=numeric placeholder="08:00"></label><label>До<input id=weekEnd inputmode=numeric placeholder="16:18"></label></div><p id=weekPreview></p><div class=bar><button class=main id=weekApply>Да, заполнить</button><button onclick="weekDialog.close()">Отмена</button></div></dialog><div id=scroll></div></article>
 <footer><button type="button" aria-haspopup="dialog" aria-controls="helpBox" onclick="document.getElementById('helpBox').showModal()">Справка</button></footer></main><aside id=coach hidden aria-live="polite"><button id=coachExit aria-label="Завершить обучение">×</button><strong id=coachTitle></strong><div id=coachText></div><button id=coachNext>Далее</button><button class="leaveHelp" type="button">Выключить подсказки</button></aside>
 <script>/* xlsx-js-style 1.2.0-beta @ 2022-04-05T01:40:48.447Z */
