@@ -33,6 +33,15 @@ header{font-size:14px}
 .extraActions button{font-size:16px;min-height:46px;padding:10px 16px}
 @media(max-width:470px){.extraActions button{width:100%}}
 #t12Dialog label{display:block;font-size:16px;font-weight:600;margin:16px 0}#t12Dialog input{display:block;width:100%;margin-top:5px;font-weight:400}#t12Result{display:flex;flex-wrap:wrap;gap:8px}#t12Status{color:#075e54;font-weight:600}
+#fresh{font-size:13px;padding:7px 10px;background:transparent;color:white;border:1px solid #ffffff80}
+#fresh:hover{background:#ffffff24}
+#filesMenu{position:fixed;inset:auto;margin:0;padding:6px;border:1px solid #cedce6;border-radius:12px;box-shadow:0 10px 28px #14294630;width:min(255px,94vw);background:white}
+#filesMenu button{display:block;width:100%;border:0;text-align:left;padding:12px;font-size:15px}
+#t12Order li{overflow-wrap:anywhere;margin:8px 0}
+#t12Order button{padding:5px 9px;margin:2px}
+#t12Order button:disabled{opacity:.4}
+#t12Prepare{margin-top:10px}
+#t12Dialog input[hidden]{display:none}
 </style>
 <header><svg aria-hidden="true" class="campus" viewBox="0 0 900 112" preserveAspectRatio="xMidYMax slice"><defs>
 <pattern id="ward" width="23" height="17" patternUnits="userSpaceOnUse"><path fill="#92d5e0" d="M3 3h14v9H3z"/><path stroke="#265473" d="M10 3v9"/></pattern>
@@ -47,40 +56,40 @@ header{font-size:14px}
 <path fill="#89f5dc" d="M428 31H439V42H450V53H439V64H428V53H417V42H428Z"/>
 <path d="M360 20H508M407 75H461M392 87H476" stroke="#bceff2" stroke-width="4"/><path fill="#85c3d6" d="M409 92H458V112H409Z"/><path stroke="#1b4463" stroke-width="2" d="M433 92V112M420 92V112M446 92V112"/>
 <use href="#tree" x="125"/><use href="#tree" x="225" y="12"/><use href="#tree" x="642" y="9"/><use href="#tree" x="718"/></svg>
-<svg class="clinic" viewBox="0 0 48 48" role="img" aria-label="Больница"><rect width="48" height="48" rx="13" fill="#62e2c6"/><g stroke="#112f49" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M7 38H41M15 38V10H33V38M15 19H9V38M33 19H39V38M21 38V30H27V38M24 15V22M20.5 18.5H27.5M20 26H21M27 26H28"/></g></svg><button id=tourBtn>Нужна помощь?</button><button id=fresh>＋ Новый</button><button onclick="file.click()">↑ Загрузить свой график</button><button aria-haspopup="dialog" onclick="extraIntro.showModal()" title="Загрузить исходный Excel и оформить изменения">Дополнительный график</button><input hidden type=file id=extraFile accept=".xls,.xlsx"><input hidden type=file id=file accept=".xls,.xlsx"><button id="t12Open" aria-haspopup="dialog">Табель</button><button class=main id=save>↓ Скачать график</button></header>
+<svg class="clinic" viewBox="0 0 48 48" role="img" aria-label="Больница"><rect width="48" height="48" rx="13" fill="#62e2c6"/><g stroke="#112f49" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M7 38H41M15 38V10H33V38M15 19H9V38M33 19H39V38M21 38V30H27V38M24 15V22M20.5 18.5H27.5M20 26H21M27 26H28"/></g></svg><button id=tourBtn>Нужна помощь?</button><button id="fresh">Очистить</button><button id="filesBtn" popovertarget="filesMenu">Графики и табель ▾</button><div id="filesMenu" popover><button onclick="file.click()">Загрузить свой график</button><button aria-haspopup="dialog" onclick="extraIntro.showModal()" title="Загрузить исходный Excel и оформить изменения">Дополнительный график</button><input hidden type=file id=extraFile accept=".xls,.xlsx"><input hidden type=file id=file accept=".xls,.xlsx"><button id="t12Open" aria-haspopup="dialog">Табель</button></div><button class=main id=save>↓ Скачать график</button></header>
 <main><div class=bar style="padding:0"><strong hidden id="extraStatus" style="color:#076859"></strong><small id="draftState" role="status" style="font-size:14px;color:#146453"></small></div>
 <section><label style="flex:0;min-width:195px">Месяц<input type=month id=month></label><label>Организация<input id=org value="ГБУЗ ЛРКБ ЛНР" readonly style="background:#edf2f7"></label><div class="unitWrap"><label>Отделение *<input id=dep required autocomplete=off placeholder="Начните писать название отделения"></label></div></section>
 <section><strong style="width:100%">Согласование и подписи</strong><label>Должность<input id="role0" value="Главный врач" style="margin-bottom:10px">ФИО<input id="chief" value="О. В. Вольман" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role1" value="Председатель ПК" style="margin-bottom:10px">ФИО<input id="chair" value="В. В. Валуйский" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role2" value="Экономист" style="margin-bottom:10px">ФИО<input id="econ" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role3" value="Заведующий отделением" style="margin-bottom:10px">ФИО<input id="head" placeholder="Иванов И. И. или И. И. Иванов"></label><label>Должность<input id="role4" value="Старшая медсестра" style="margin-bottom:10px">ФИО<input id="nurse" placeholder="Иванов И. И. или И. И. Иванов"></label></section>
 <dialog id="helpBox" style="width:min(760px,94vw);max-height:85vh"><div class="bar" style="position:sticky;top:-22px;background:white"><strong style="margin-right:auto;font-size:19px">Справка</strong><button onclick="this.closest('dialog').close()">Закрыть ×</button></div><div class="links"><button onclick="openGuide('firstGuide')">Первый график</button><button onclick="openGuide('codeGuide')">Найти код</button><button onclick="openGuide('issuesGuide')">Не скачивается?</button></div>
 <details><summary>Как сформировать табель Т-12</summary>
 <ol><li>Сначала скачайте основной график с сайта. Если были изменения, подготовьте дополнительный график на его основе. Табель берёт данные из файлов, текущий черновик остаётся на месте.</li>
-<li>Вверху нажмите «Табель». Выберите основной файл Excel и, если есть, один дополнительный за тот же месяц и отделение. Нажмите «Сверить графики».</li>
+<li>Вверху нажмите «Графики и табель» → «Табель». Выберите основной файл Excel. Нажмите «＋ Добавить дополнительный график» и выберите один или несколько файлов за тот же месяц и отделение. Расположите их стрелками от раннего к последнему. Если одна и та же строка менялась несколько раз, используется вся строка из последнего файла, включая пустые дни. Проверьте, что в нём сохранены нужные предыдущие изменения. Нажмите «Сверить графики».</li>
 <li>Проверьте отделение и месяц. Изменённые строки заменяют прежние целиком. Новые сотрудники добавляются в конец. Уволенные до начала месяца исключаются. У остальных сохраняются записи до последнего дня работы включительно.</li>
 <li>Номер документа равен номеру месяца. Дата составления по умолчанию — текущая дата на компьютере при сверке графиков. Её можно изменить перед скачиванием. Нажмите «Скачать табель». Если строк больше 41, скачайте все части.</li>
 <li>Первый лист — обложка, второй — рабочие дни. В верхней ячейке указаны минуты или буквенный код, в нижней — целые часы. Итог 7,30 означает 7 часов 30 минут. Итоги рассчитаны при выгрузке. Основная работа, совместительство и сверхурочные идут отдельными строками.</li>
 <li>Перед подписанием сверьте табель с фактическими явками. Пустая дата не считается выходным автоматически. Отметьте выходной буквой «В» в графике. Если для работы указаны и минуты, и код, в верхней ячейке будут минуты.</li></ol></details>
 <details><summary>Как оформить дополнительный график</summary>
-<ol><li>Сохраните текущую работу. Нажмите «Дополнительный график» вверху. В открывшемся окне нажмите «Выбрать основной график». Найдите на компьютере файл Excel за нужный месяц и нажмите «Открыть». Проверьте месяц, отделение и ставки. Для старого файла без настроек проверьте основания вручную.</li>
+<ol><li>Сохраните текущую работу. Нажмите «Графики и табель» → «Дополнительный график» вверху. В открывшемся окне нажмите «Выбрать основной график». Найдите на компьютере файл Excel за нужный месяц и нажмите «Открыть». Проверьте месяц, отделение и ставки. Для старого файла без настроек проверьте основания вручную.</li>
 <li>Исправляйте смены прямо в строке сотрудника. Все часы оставшихся смен уже учтены. Чтобы перенести смену, сначала уберите прежнюю. Число рабочих дат можно увеличить, если хватает часов по месячной норме. Дни считаются по датам с положительными часами. Добавить сверхурочные в этом режиме нельзя.</li>
 <li>Для нового сотрудника нажмите «＋ Добавить сотрудника». Для уволенного нажмите «Увольнение» под ставкой и введите последний день работы включительно. Введите 0, если он уволен до начала месяца. Последующие записи удалятся. Отменить увольнение можно в текущем черновике.</li>
 <li>Проверьте счётчик над таблицей и подписи. Нажмите «Скачать график». В файле будут только новые и изменённые сотрудники со всеми сменами за месяц, включая связанные сверхурочные строки. Этот файл заменяет их прежние строки. Не прибавляйте его часы к исходным.</li>
-<li>Для повторной правки этого файла выберите «Загрузить свой график». В нём нет остальных сотрудников. Для полной сверки сохраните исходный файл. Лист «Нормы» содержит исходные данные изменённых строк для сравнения. Кнопка «＋ Новый» возвращает обычный режим.</li></ol></details>
-<details><summary>Как включить пошаговую помощь</summary><p>При открытии страницы без выбранного отделения и после подтверждения «＋ Новый» первая подсказка появляется сама. Нажмите «К полю», чтобы начать ввод. Остальные шаги включаются только по кнопке «Нужна помощь?». Начните вводить название и выберите отделение из списка. Это откроет таблицу и позволит подобрать режим по должности и ставке. Если старый файл содержит другое название, уточните отделение вручную. Когда подходящих режимов несколько, основание нужно выбрать самостоятельно.</p><p>Для нового сотрудника нажмите «＋ Добавить сотрудника». После ввода ФИО помощник покажет его в заголовке подсказок. В графе «Категория» проверьте, основная это работа или совместительство. Если выбор верный, нажмите «Далее», ничего менять не нужно. Когда все сотрудники внесены, нажмите «К подписям». Чтобы включить пошаговую помощь, нажмите «Нужна помощь?» вверху страницы. В любом окне нажмите «Выключить подсказки», чтобы продолжить самостоятельно. Данные сохранятся. Подсказки можно снова включить той же кнопкой. После перезагрузки страницы первая подсказка снова доступна.</p></details><details open id="firstGuide"><summary>Как составить первый график</summary><ol>
-<li>Выберите месяц и год в поле «Месяц» рядом с названием организации. Организация закреплена за «ГБУЗ ЛРКБ ЛНР», в том числе при загрузке старого графика. Начните писать часть названия отделения и выберите подходящий вариант. Сначала укажите отделение, затем должность и ставку. Звёздочкой отмечены режимы из штатной выгрузки. При нескольких вариантах проверьте условия работы и выберите нужный. При смене ставки или отделения проверьте основание повторно. Если уже открыт другой график, сначала скачайте его. Кнопка «Новый» очищает черновик.</li>
+<li>Для повторной правки этого файла выберите «Графики и табель» → «Загрузить свой график». В нём нет остальных сотрудников. Для полной сверки сохраните исходный файл. Лист «Нормы» содержит исходные данные изменённых строк для сравнения. Кнопка «Очистить» возвращает обычный режим.</li></ol></details>
+<details><summary>Как включить пошаговую помощь</summary><p>При открытии страницы без выбранного отделения и после подтверждения «Очистить» первая подсказка появляется сама. Нажмите «К полю», чтобы начать ввод. Остальные шаги включаются только по кнопке «Нужна помощь?». Начните вводить название и выберите отделение из списка. Это откроет таблицу и позволит подобрать режим по должности и ставке. Если старый файл содержит другое название, уточните отделение вручную. Когда подходящих режимов несколько, основание нужно выбрать самостоятельно.</p><p>Для нового сотрудника нажмите «＋ Добавить сотрудника». После ввода ФИО помощник покажет его в заголовке подсказок. В графе «Категория» проверьте, основная это работа или совместительство. Если выбор верный, нажмите «Далее», ничего менять не нужно. Когда все сотрудники внесены, нажмите «К подписям». Чтобы включить пошаговую помощь, нажмите «Нужна помощь?» вверху страницы. В любом окне нажмите «Выключить подсказки», чтобы продолжить самостоятельно. Данные сохранятся. Подсказки можно снова включить той же кнопкой. После перезагрузки страницы первая подсказка снова доступна.</p></details><details open id="firstGuide"><summary>Как составить первый график</summary><ol>
+<li>Выберите месяц и год в поле «Месяц» рядом с названием организации. Организация закреплена за «ГБУЗ ЛРКБ ЛНР», в том числе при загрузке старого графика. Начните писать часть названия отделения и выберите подходящий вариант. Сначала укажите отделение, затем должность и ставку. Звёздочкой отмечены режимы из штатной выгрузки. При нескольких вариантах проверьте условия работы и выберите нужный. При смене ставки или отделения проверьте основание повторно. Если уже открыт другой график, сначала скачайте его. Кнопка «Очистить» очищает черновик.</li>
 <li>Нажмите на ячейку смены. Вверху выделится дата, а рамка покажет поле для ввода.</li>
 <li>В первой строке заполните табельный номер и ФИО сотрудника. Начните писать должность, например <strong>ст м/с</strong>. Выберите «Старшая медицинская сестра» из подсказок.</li>
 <li>В столбце «Ставка и норма, ч» выберите ставку, например 0,5. Затем укажите основание — сколько часов в неделю полагается на полную ставку. Проверьте его, даже если оно подставилось автоматически. Ниже выберите режим работы.</li>
 <li>Найдите нужное число месяца. Для примера выберите режим 5/2, введите <strong>0830</strong> в поле «С» и <strong>1700</strong> в «До». Нажмите Enter. В «Часы» появится <strong>8,00</strong> с учётом получасового перерыва.</li>
 <li>Нажмите «＋ Добавить сотрудника» для следующей строки. Кнопка «Начало / Конец ↔» переносит к суммам за месяц и обратно.</li>
 <li>Заполните «Согласование и подписи» и нажмите <strong>«Скачать график»</strong>. Проверьте месяц и отделение в названии файла.</li></ol></details>
-<details><summary>Как открыть старый график из Excel</summary><p>Нажмите «Загрузить свой график» и выберите файл .xls или .xlsx в формате нашей таблицы. Если редактор предлагает заменить черновик, подтвердите только после сохранения нужной копии.</p><p>Сверьте месяц, отделение, ставки, основания и смены с исходным файлом. Чтобы составить следующий график, сначала скачайте текущий. Выберите другой месяц и подтвердите переход. Сохранятся сотрудники, ставки, режимы, отделение и согласующие лица. Время, коды, итоги, подписи в строках сотрудников и сверхурочные строки очистятся. При отмене прежний график останется на экране.</p></details>
+<details><summary>Как открыть старый график из Excel</summary><p>Нажмите «Графики и табель» → «Загрузить свой график» и выберите файл .xls или .xlsx в формате нашей таблицы. Если редактор предлагает заменить черновик, подтвердите только после сохранения нужной копии.</p><p>Сверьте месяц, отделение, ставки, основания и смены с исходным файлом. Чтобы составить следующий график, сначала скачайте текущий. Выберите другой месяц и подтвердите переход. Сохранятся сотрудники, ставки, режимы, отделение и согласующие лица. Время, коды, итоги, подписи в строках сотрудников и сверхурочные строки очистятся. При отмене прежний график останется на экране.</p></details>
 <details><summary>Как вводить время и читать десятичные часы</summary><p>Введите <strong>8</strong> для 08:00, <strong>830</strong> для 08:30 или <strong>1548</strong> для 15:48. Нажмите Enter или перейдите в соседнюю ячейку.</p><p>В строке «Часы» цифры после запятой обозначают долю часа. Например, 7,25 — это 7 ч 15 мин, 7,50 — 7 ч 30 мин, 7,80 — 7 ч 48 мин. Если правите часы вручную, делайте это в конце. При изменении начала или конца смены редактор пересчитает часы заново.</p></details>
 <details><summary>Как заполнить месяц 5/2 и настроить перерыв</summary><p>Сначала отметьте отпуск и другие отсутствия. В строке сотрудника выберите режим 5/2 и нажмите «Заполнить месяц (5/2)». В окне «Заполнение месяца по графику 5/2» проверьте сотрудника, введите время начала и конца смены и нажмите «Да, заполнить». Редактор заполнит свободные рабочие дни, сохранит занятые даты и коды, а в сокращённые дни закончит смену на час раньше.</p><p>При основной работе на 5/2 вычитается 30 минут, в том числе на 0,5 и 0,75 ставки. При ставке 0,25 и при любом совместительстве перерыв не вычитается. Чтобы выбрать вид занятости, нажмите «Начало / Конец ↔» и измените категорию. Для «ночи» и «суток» перерыва нет. Если перерыв предусмотрен, при выборе «2/2» или «Свободный» введите минуты, например 45, или 0 для работы без перерыва. Для правки нажмите «Изменить перерыв». При смене ставки, вида занятости, режима или перерыва редактор пересчитывает уже внесённые смены с началом и концом и обновляет итог. Ручные поправки часов таких смен заменяются расчётом. Команды «ночь» и «сутки» сохраняют часы без перерыва. Дни работы при 2/2 расставляйте вручную.</p></details>
 <details><summary>Почему нельзя выбрать 40 часов для младшего медперсонала</summary><p>Для санитарок, младших медсестёр и сестёр-хозяек в редакторе установлен предел 39 часов в неделю на полную ставку во всех отделениях. Если в старом графике или в 1С указан режим 3, выберите подтверждённое основание. При сокращённой неделе укажите соответствующую меньшую норму.</p></details><details><summary>Как поставить сутки или ночь через полночь</summary><p>Проверьте, что оба дня свободны. Введите слово в поле «Код» или «С» первого дня и перейдите в другую ячейку. Редактор заполнит обе даты без вычета перерыва.</p><ul><li><strong>сутки</strong> — с 08:00 до 00:00 и с 00:00 до 08:00. Всего 24 часа.</li><li><strong>ночь</strong> — с 16:00 до 00:00 и с 00:00 до 08:00. Всего 16 часов.</li></ul><p>В последний день месяца сохранится только первая часть. В графике следующего месяца внесите на 1-е число 00:00–08:00 и проверьте, что получилось 8,00 ч.</p></details>
 <details><summary>Как отметить отпуск, больничный или выходной</summary><p>Над началом смены найдите поле «Код». Введите <strong>ОТ</strong> или <strong>09</strong> для отпуска, <strong>Б</strong> или <strong>19</strong> для больничного, <strong>В</strong> или <strong>26</strong> для выходного. Для отпуска, больничного, командировки (К) и курсов (ПК или ПМ) выберите первую и последнюю даты включительно. Для одного дня оставьте даты одинаковыми. Период на стыке месяцев вносите отдельно в каждом месяце.</p><p>Если уже есть часы, редактор попросит подтвердить их замену. Чтобы убрать отметку, очистите поле «Код». При необходимости введите время заново. Отпуск и больничный уменьшают норму только в рабочие дни календаря. Выходной «В» норму не уменьшает.</p></details>
 <details id="codeGuide"><summary>Условные обозначения · 01–36 и МО</summary><p>Введите буквы или две цифры в поле «Код» над началом смены. Например, 09 означает ОТ. Чтобы снять обозначение, очистите поле. Вычет уменьшает норму только в рабочий день календаря. Для выхода на работу укажите время отдельно. Особые случаи остаются без автоматической корректировки нормы. Коды работы и особых случаев сохраняются на листе «Нормы» рядом с днями месяца, отсутствие и выходной также видны в графике.</p><input id="codeSearch" type="search" placeholder="Код или название"><div id="legend" style="max-height:300px;overflow:auto;background:white;margin-top:8px"></div></details><details><summary>Как считаются часы · коды отсутствий · постановление № 101</summary><p>Часы и итоги показаны в десятичном формате с округлением до сотых. Месячная сумма считается по минутам без округления отдельных смен. Для 2027 года используется приложенный календарь ЛНР. В другие годы доступен просмотр и экспорт без контроля нормы. Персиковый фон — нерабочий день, −1 — сокращённый. Норма за рабочий день равна недельным часам для выбранной ставки из справочника, делённым на 5. Если такой строки нет, часы полной недели умножаются на ставку и делятся на 5, в сокращённый день вычитается 60 минут.<br>Коды можно ввести в поле «Код» или вместо времени. Для расчёта используется правило из справочника выше. Выберите подтверждённое основание отдельно для каждой строки. 39 ч — общий предел по ст. 350 ТК РФ. Вариант 36 ч для инфекционного отделения применим при непосредственной помощи и обслуживании больных, кроме врача-статистика, медицинского статистика и медрегистратора архива. 33 ч — врач лечебно-профилактической организации только на амбулаторном приёме. 24 ч — непосредственная гамма-терапия и экспериментальное гамма-облучение гамма-препаратами в радиоманипуляционных кабинетах и лабораториях. Иные основания сверяйте с приложениями № 1–3. Это месячный контроль плановых часов по строке, без суммированного учёта.</p></details><details><summary>Что делать, если закончились часы</summary><p>Запись <strong>110,00 / 120,00</strong> означает, что внесено 110 часов из 120. Осталось 10 часов. Если поставить 11, редактор отклонит ввод. Исправьте время окончания с учётом перерыва.</p><p>Когда остаток равен нулю, начните вводить время на следующую свободную дату. Подтвердите добавление сверхурочных. Под основной строкой появится вторая с той же ставкой и основанием. Если последняя основная смена была 20-го, сверхурочные можно вводить с 21-го числа. Введите смену в новой строке.</p></details>
 <details><summary>Как проверить круглосуточный пост</summary><p>Нажмите «Пост 24/7» над таблицей. По умолчанию проверка отключена. Введите нужное число врачей, медсестёр и санитарок. Например, для проверки одной медсестры и одной санитарки укажите 0, 1 и 1. Чтобы отключить проверку, верните все три значения к нулю. В разделе «Состав поста» проверьте, как распознаны должности. Для дневных сотрудников выберите «Не учитывать». Настройки сохраняются в черновике браузера.</p><p>Врачей разных специальностей редактор считает вместе. Для отдельного хирургического поста исключите другие специальности. Одинаковый табельный номер считается один раз в пределах группы. Если номера нет, используется ФИО, без обоих полей каждая основная строка считается отдельно.</p><p>Оранжевым выделены промежутки, когда людей не хватает, синим — когда дежурят лишние. Учитывается весь месяц, даже если включён фильтр. Ночные часы в начале месяца внесите отдельно. Проверка не запрещает скачивание.</p></details><details><summary>Что означают ночные и праздничные часы</summary><p>Нажмите «Начало / Конец ↔». «Всего» включает все отработанные часы выбранной категории. Ночные — часть смены с 22:00 до 06:00. Праздничные — часы в даты праздников по календарю ЛНР 2027 года. Переносы выходных сами по себе не считаются праздниками. Для других лет укажите праздничные часы вручную.</p><p>Один час может быть одновременно ночным и праздничным. К итогу его повторно не прибавляйте. Если перерыв мог попасть в разные части смены, редактор показывает максимально возможные часы в пределах отработанного времени. Жёлтые поля проверьте вручную. Если нет начала или конца смены, она не входит в автоматический расчёт этих двух показателей.</p><p>Для исправления впишите число часов. Ручные значения выделены голубым и сохраняются при изменении смен. Очистите поле, чтобы вернуть автоматический расчёт. Проверьте также значения из старых файлов.</p></details><details id="issuesGuide"><summary>Почему не скачивается график</summary><ol><li>Проверьте четыре поля ФИО в блоке подписей. В новом графике ФИО главного врача и председателя ПК уже заполнены. Если подписывает другой человек, выберите отделение и замените ФИО и должность. Нужны главный врач, председатель ПК, заведующий отделением и старшая медсестра. Должности можно изменить. Можно написать <strong>Иванова А. В.</strong> или <strong>А. В. Иванова</strong>. Подпись экономиста необязательна.</li><li>Посмотрите номер строки в сообщении. Проверьте ставку, основание, остаток часов и дату, на которой указан неверный код или пропущено время. Лишнюю пустую строку можно удалить кнопкой «×» справа.</li><li>Повторно нажмите «Скачать график». Если ошибок нет, проверьте папку «Загрузки» браузера.</li></ol><p>В файле два листа — «График» и «Нормы». В столбце «Подпись» одна общая ячейка на три строки сотрудника. Для исправления загрузите файл обратно в редактор и скачайте обновлённую копию. Защита листов от правок не скрывает содержимое файла.</p></details>
-<details><summary>Как продолжить работу завтра и не потерять данные</summary><p>Дождитесь надписи <strong>«Сохранено в этом браузере»</strong>. В следующий раз откройте тот же адрес или тот же файл на этом компьютере в том же профиле браузера. Редактор восстановит последний черновик.</p><p>Черновик один. Перед созданием другого графика скачайте текущий в Excel. Очистка данных браузера, режим инкогнито или перенос HTML могут привести к потере черновика.</p><p>На общем компьютере черновик увидит следующий пользователь этого профиля. Если нужно его удалить, убедитесь, что скачанная копия открывается, затем нажмите «Новый» и подтвердите очистку.</p></details>
+<details><summary>Как продолжить работу завтра и не потерять данные</summary><p>Дождитесь надписи <strong>«Сохранено в этом браузере»</strong>. В следующий раз откройте тот же адрес или тот же файл на этом компьютере в том же профиле браузера. Редактор восстановит последний черновик.</p><p>Черновик один. Перед созданием другого графика скачайте текущий в Excel. Очистка данных браузера, режим инкогнито или перенос HTML могут привести к потере черновика.</p><p>На общем компьютере черновик увидит следующий пользователь этого профиля. Если нужно его удалить, убедитесь, что скачанная копия открывается, затем нажмите «Очистить» и подтвердите очистку.</p></details>
 </dialog><dialog id="picker"><div class="bar"><strong id="pickTitle" style="margin-right:auto"></strong><button onclick="picker.close()">Закрыть</button></div><input id="query" placeholder="Введите часть названия" autocomplete="off"><small id="found"></small><div id="matches"></div></dialog><dialog id="absenceBox" aria-label="Период отсутствия"><h2 id="absName"></h2><strong id="absPerson"></strong><section><label>С какого числа<input type="date" id="absStart"></label><label>По какое включительно<input type="date" id="absEnd"></label></section><p id="absNote" role="status"></p><div class="bar"><button id="absOK" class="main">Проставить</button><button onclick="absenceBox.close()">Отмена</button></div></dialog>
 
 
@@ -106,7 +115,10 @@ header{font-size:14px}
 <h2 id="t12Title">Табель рабочего времени</h2>
 <p>Выберите графики за один месяц. Изменённые строки заменят прежние, новые сотрудники добавятся.</p>
 <label>1. Основной график с сайта<input type="file" id="t12Main" accept=".xlsx"></label>
-<label>2. Дополнительный график, если есть<input type="file" id="t12Extra" accept=".xlsx"></label>
+<strong>2. Дополнительные графики, если есть</strong>
+<p>Добавляйте от раннего к последнему. Для одной и той же должности сотрудника берём всю строку из последнего файла.</p>
+<ol id="t12Order"></ol><input hidden type="file" id="t12Extra" multiple accept=".xlsx">
+<button onclick="t12Extra.click()">＋ Добавить дополнительный график</button>
 <button id="t12Prepare" class="main">Сверить графики</button>
 <p id="t12Status" role="status"></p>
 <label>Дата составления<input type="date" required id="t12Date"></label>
@@ -477,7 +489,7 @@ function resetRoles(){signRoles.forEach(x=>x.value=x.defaultValue)}
 let displayedMonth=""
 function reset(){supplement=false;docNeed.value=nurseNeed.value=sanNeed.value=0;resetRoles();jobFilter.value='';rows=[];category='совмест.';for(let el of [org,dep,chief,chair,econ,head,nurse])el.value=el.defaultValue;org.value=org.defaultValue;month.value='2027-01';lunch.value=30;add();render()}
 fresh.onclick=()=>{
-if(!confirm('Начать новый график? Текущий график и его локальный черновик будут удалены.'))return
+if(!confirm('Очистить график и удалить черновик из браузера? Скачанные файлы сохранятся.'))return
 pending=null;reset();introUnit();clearTimeout(timer);timer=null
 try{if(!conflict&&localStorage.getItem(draftKey)===lastSaved){localStorage.removeItem(draftKey);lastSaved=null;hasDraft=false;draftMessage('')}}catch{draftMessage('Не удалось удалить черновик',true)}}
 month.onchange=()=>{
@@ -1049,26 +1061,26 @@ function readT12Schedule(book,extra){
  if(!entries.length)throw Error('В графике нет сотрудников.')
  return {unit,y,m,count,entries,chief:s.AF3?.v,role:s.V3?.v}
 }
-function combineT12(main,extra){
- const list=main.entries.slice(),seen=new Set()
- if(!extra)return list
- if(main.y!==extra.y||main.m!==extra.m||cleanName(main.unit)!==cleanName(extra.unit))throw Error('Месяц, год и отделение обоих графиков должны совпадать.')
- for(const item of extra.entries){
-   const b=item.base
-   const [tab,,name,job]=b?b.person:[item.tab,'',item.name,item.job]
-   const matches=main.entries.filter(r=>r.ot===item.ot&&r.col===(b?.col??item.col)&&
-     cleanName(r.name)===cleanName(name)&&r.tab===String(tab).trim()&&cleanName(r.job)===cleanName(job))
-   if(!b&&!matches.length){
-     if(list.some(x=>x.ot===item.ot&&x.col===item.col&&x.tab===item.tab&&cleanName(x.name)===cleanName(item.name)&&cleanName(x.job)===cleanName(item.job)))throw Error('Повторная строка: '+name)
-     list.push(item);continue
+function combineT12(main,extras){
+ const history=main.entries.map(entry=>[entry])
+ const same=(r,tab,name,job,col,ot)=>r.ot===ot&&r.col===col&&r.tab===String(tab).trim()&&cleanName(r.name)===cleanName(name)&&cleanName(r.job)===cleanName(job)
+ for(const [index,extra] of extras.entries()){
+   const prefix='Дополнительный график № '+(index+1)+'. '
+   if(main.y!==extra.y||main.m!==extra.m||cleanName(main.unit)!==cleanName(extra.unit))throw Error(prefix+'Проверьте месяц, год и отделение.')
+   const seen=new Set()
+   for(const item of extra.entries){
+     const b=item.base
+     const [tab,,name,job]=b?b.person:[item.tab,'',item.name,item.job]
+     const matches=history.filter(chain=>chain.some(r=>same(r,tab,name,job,b?.col??item.col,item.ot)))
+     if(!matches.length&&!b){const chain=[item];history.push(chain);seen.add(chain);continue}
+     const chain=matches[0]
+     if(matches.length!==1||seen.has(chain)||(!b&&main.entries.includes(chain[0])))throw Error(prefix+'Не удалось однозначно определить строку «'+name+'». Проверьте табельный номер, должность и вид занятости.')
+     if(b&&!chain.some(old=>same(old,tab,name,job,b.col,item.ot)&&old.shifts.every((v,i)=>v.minutes===(Number(b.shifts[i]?.[3])||0)&&v.code===b.shifts[i]?.[0])))throw Error(prefix+'Исходные часы или коды не совпадают у сотрудника «'+name+'». Проверьте порядок файлов.')
+     seen.add(chain)
+     chain.push(item)
    }
-   if(!b||matches.length!==1||seen.has(matches[0]))throw Error('Не удалось однозначно сопоставить строку «'+name+'». Проверьте табельный номер, должность и вид занятости.')
-   const old=matches[0]
-   if(old.shifts.some((v,i)=>v.minutes!==(Number(b.shifts[i]?.[3])||0)||v.code!==b.shifts[i]?.[0]))throw Error('Исходные часы или коды не совпадают у сотрудника «'+name+'». Выберите основной график, по которому создали дополнительный.')
-   seen.add(old)
-   list[main.entries.indexOf(old)]=item
  }
- return list.filter(r=>r.until!==0)
+ return history.map(chain=>chain.at(-1)).filter(r=>r.until!==0)
 }
 const t12Slots=[13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,46,49,52,55,58,61,64,67,70,73,76,79,81,84,87,90,93,96,99,102,105,107,110,112,115]
 function makeT12(main,list,date,start){
@@ -1108,21 +1120,53 @@ function makeT12(main,list,date,start){
  }
  return t12File([cover,page])
 }
-function clearT12(){t12Result.replaceChildren();t12Status.textContent='';t12Date.value=''}
-t12Main.onchange=t12Extra.onchange=clearT12
+const extraSchedules=[]
+let t12Revision=0
+function drawExtraSchedules(){
+ clearT12()
+ t12Order.replaceChildren()
+ extraSchedules.forEach((file,i)=>{
+   const li=document.createElement('li')
+   li.append(file.name+' ')
+   for(const [symbol,action,delta] of [['↑','Выше',-1],['↓','Ниже',1],['Убрать','Убрать',0]]){
+     const btn=document.createElement('button')
+     btn.textContent=symbol;btn.title=action;btn.setAttribute('aria-label',action+' — '+file.name)
+     btn.disabled=!extraSchedules[i+delta]
+     btn.onclick=()=>{
+       extraSchedules.splice(i,1)
+       if(delta)extraSchedules.splice(i+delta,0,file)
+       drawExtraSchedules()
+     }
+     li.append(btn)
+   }
+   t12Order.append(li)
+ })
+}
+function clearT12(){t12Revision++;t12Result.replaceChildren();t12Status.textContent='';t12Date.value=''}
+t12Main.onchange=clearT12
+t12Extra.onchange=()=>{
+ for(const file of t12Extra.files)extraSchedules.push(file)
+ t12Extra.value=''
+ drawExtraSchedules()
+}
 t12Open.onclick=()=>t12Dialog.showModal()
-t12Dialog.onclose=()=>{clearT12();t12Main.value=t12Extra.value=''}
+t12Dialog.onclose=()=>{extraSchedules.length=0;drawExtraSchedules();t12Main.value=t12Extra.value=''}
 t12Prepare.onclick=async()=>{
  clearT12()
  if(!t12Main.files.length){t12Status.textContent='Выберите основной график.';return}
- const read=async(input,extra)=>readT12Schedule(XLSX.read(await input.files[0].arrayBuffer(),{type:'array'}),extra)
+ const rev=t12Revision
+ const read=async(input,extra)=>readT12Schedule(XLSX.read(await input.arrayBuffer(),{type:'array'}),extra)
  try{
-   const main=await read(t12Main,false),extra=t12Extra.files.length?await read(t12Extra,true):null
-   const list=combineT12(main,extra)
+   const main=await read(t12Main.files[0],false),extras=[]
+   for(const file of extraSchedules.slice()){
+     try{extras.push(await read(file,true))}catch(e){throw Error(file.name+' — '+e.message)}
+   }
+   if(rev!==t12Revision)return
+   const list=combineT12(main,extras)
    if(!list.length)throw Error('Нет сотрудников для табеля.')
    const today=new Date()
    t12Date.value=[today.getFullYear(),today.getMonth()+1,today.getDate()].map(n=>String(n).padStart(2,'0')).join('-')
-   t12Status.textContent=main.unit+' · '+months[main.m-1]+' '+main.y+' · документ № '+main.m+' · строк: '+list.length
+   t12Status.textContent=main.unit+' · '+months[main.m-1]+' '+main.y+' · документ № '+main.m+' · дополнительных графиков: '+extras.length+' · строк: '+list.length
    for(let i=0;i<list.length;i+=t12Slots.length){
      const btn=document.createElement('button'),suffix=list.length>t12Slots.length?' · часть '+(1+i/t12Slots.length):''
      btn.className='main';btn.textContent='Скачать табель'+suffix
@@ -1137,8 +1181,17 @@ t12Prepare.onclick=async()=>{
      }
      t12Result.append(btn)
    }
- }catch(e){t12Status.textContent=e.message}
+ }catch(e){if(rev===t12Revision)t12Status.textContent=e.message}
 }
+function positionFilesMenu(){
+ const rect=filesBtn.getBoundingClientRect()
+ filesMenu.style.left=Math.max(6,Math.min(innerWidth-filesMenu.offsetWidth-6,rect.right-filesMenu.offsetWidth))+'px'
+ filesMenu.style.top=rect.bottom+6+'px'
+}
+filesMenu.addEventListener('toggle',positionFilesMenu)
+filesMenu.addEventListener('click',event=>{if(event.target.closest('button'))filesMenu.hidePopover()})
+window.addEventListener('resize',positionFilesMenu)
+window.addEventListener('scroll',()=>{if(filesMenu.matches(':popover-open'))filesMenu.hidePopover()})
 
 restoreDraft()
 introUnit()
